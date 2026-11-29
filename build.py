@@ -91,6 +91,7 @@ def tail(): return "" if PRETTY else "index.html"
 import hashlib, re
 from katalog import KAT, PDF as KPDF
 from yorum import section as review_section, js_strings as review_js
+from wafb import markup as wafb_markup  # 60 dk yanıt yoksa 2. temsilci
 def _v(f): return hashlib.md5(open(os.path.join(BASE, "static", f), "rb").read()).hexdigest()[:8]
 VER = {"css": _v("style.css"), "js": _v("app.js"), "kcss": _v("katalog.css")}
 
@@ -201,7 +202,7 @@ def foot(g):
  <div class="ai-b" id="aib" aria-live="polite"></div>
  <form class="ai-f" id="aif"><input id="aii" placeholder="{e(T['ai_ph'])}" autocomplete="off" aria-label="{e(T['ai_ph'])}"><button aria-label="{e(T['ai_send'])}">↑</button></form>
 </section>
-<script src="{g.A}static/app.js?v={VER['js']}" defer></script>
+{wafb_markup(g.L, SITE["whatsapp"], SITE["tel_m2"].lstrip("+"), SITE["mobile2"])}<script src="{g.A}static/app.js?v={VER['js']}" defer></script>
 </body></html>"""
 
 def card(g, p, eb=None, w=640):
