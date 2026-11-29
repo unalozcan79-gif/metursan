@@ -7,7 +7,7 @@ import json, os, re, hashlib, shutil, sys, html, importlib
 from urllib.parse import quote, unquote
 from datetime import date
 from data import SITE, CATEGORIES, P, SOCIAL, SOCIAL_OLD
-OLD_H = {'tr': 'Diğer hesaplarımız', 'en': 'Our other accounts', 'de': 'Weitere Konten', 'fr': 'Nos autres comptes', 'ar': 'حساباتنا الأخرى'}
+OLD_H = {'tr': 'Diğer hesaplarımız', 'en': 'Our other accounts', 'de': 'Weitere Konten', 'fr': 'Nos autres comptes', 'ar': 'حساباتنا الأخرى', 'nl': 'Onze andere accounts', 'ka': 'ჩვენი სხვა ანგარიშები'}
 
 PRETTY = "--files" not in sys.argv
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -15,7 +15,7 @@ OUT = os.path.join(BASE, "dist_preview" if not PRETTY else "dist")
 D = SITE["domain"]
 TODAY = date.today().isoformat()
 UP = "https://huzurpano.com/wp-content/uploads/"
-LANGS = ["tr", "en", "de", "fr", "ar"]
+LANGS = ["tr", "en", "de", "fr", "nl", "ar", "ka"]
 e = lambda s: html.escape(str(s), quote=True)
 M = {l: importlib.import_module("lang." + l) for l in LANGS}
 
@@ -54,7 +54,7 @@ def pt(p, L):  # ürün metni
     return p["tr"] if L == "tr" else M[L].PRODS[p["slug"]]
 
 IMGMAP = json.load(open(os.path.join(BASE, "static", "img", "kaynak-eslesme.json"), encoding="utf-8")) if os.path.exists(os.path.join(BASE, "static", "img", "kaynak-eslesme.json")) else {}
-PHOTO = {"tr": "fotoğraf", "en": "photo", "de": "Foto", "fr": "photo", "ar": "صورة"}
+PHOTO = {"tr": "fotoğraf", "en": "photo", "de": "Foto", "fr": "photo", "ar": "صورة", "nl": "foto", "ka": "ფოტო"}
 def alt_txt(L, name, short, i=1, n=1):
     """Fotoğraf açıklaması (alt metni): ürün adı + kısa açıklama + sıra, her dilde"""
     return f"{name} – {short.rstrip('.')} · Metursan" + (f" ({PHOTO[L]} {i}/{n})" if n > 1 else "")
@@ -120,7 +120,7 @@ def org_ld(L):
     return {"@context": "https://schema.org", "@type": ["Organization", "LocalBusiness"], "@id": D + "/#org", "name": SITE["brand"], "legalName": SITE["legal"],
             "url": D + "/", "logo": D + "/static/logo/metursan-logo-512.png", "foundingDate": SITE["founded"], "email": SITE["email"], "telephone": SITE["phone1"],
             "address": {"@type": "PostalAddress", "streetAddress": SITE["street"], "postalCode": SITE["postal"], "addressLocality": "Sancaktepe", "addressRegion": "İstanbul", "addressCountry": "TR"},
-            "contactPoint": [{"@type": "ContactPoint", "telephone": SITE["phone1"], "contactType": "sales", "availableLanguage": ["tr", "en", "de", "fr", "ar"]}],
+            "contactPoint": [{"@type": "ContactPoint", "telephone": SITE["phone1"], "contactType": "sales", "availableLanguage": ["tr", "en", "de", "fr", "nl", "ar", "ka"]}],
             "areaServed": ["TR", "EU", "MENA"], "sameAs": ["https://www.huzurpano.com/"] + [u for _, _, u, _ in SOCIAL] + [u for _, u in SOCIAL_OLD]}
 
 def ld(o): return '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False, separators=(",", ":")) + "</script>"
@@ -133,7 +133,7 @@ def head(g, title, desc, extra="", og_img=None, cur="", noindex=False):
     og = og_img or img(CATEGORIES[0]["cover"], 1200)
     canon = g.url(g.path) if g.path else g.url()
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{D}/{l}/{g.path + "/" if g.path else ""}">' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{D}/tr/{g.path + "/" if g.path else ""}">'
-    NAVCAT = {"tr": "Katalog", "en": "Catalogue", "de": "Katalog", "fr": "Catalogue", "ar": "الكتالوج"}
+    NAVCAT = {"tr": "Katalog", "en": "Catalogue", "de": "Katalog", "fr": "Catalogue", "ar": "الكتالوج", "nl": "Catalogus", "ka": "კატალოგი"}
     nav = [("urunler", T["nav_products"]), ("hizmetler", T["nav_services"]), ("hakkimizda", T["nav_about"]), ("katalog", NAVCAT[g.L]), ("iletisim", T["nav_contact"])]
     lis = "".join(f'<li><a href="{g.h(s)}"{" aria-current=page" if cur == s else ""}>{e(t)}</a></li>' for s, t in nav)
     langs = "".join(f'<a href="{g.other(l)}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == g.L else ""}>{e(M[l].NAME)}</a>' for l in LANGS)
@@ -374,11 +374,11 @@ def pages_static(L):
 def page_catalog(L):
     """Katalog sayfası (reyonfix düzeni): kapak, indirme düğmeleri, iç sayfalardan örnekler"""
     g = Pg(L, "katalog"); T = g.T; K = KAT[L]
-    navcat = {"tr": "Katalog", "en": "Catalogue", "de": "Katalog", "fr": "Catalogue", "ar": "الكتالوج"}[L]
+    navcat = {"tr": "Katalog", "en": "Catalogue", "de": "Katalog", "fr": "Catalogue", "ar": "الكتالوج", "nl": "Catalogus", "ka": "კატალოგი"}[L]
     pf = os.path.join(BASE, "static", "katalog", KPDF[L] + ".pdf")
     raw = open(pf, "rb").read()
     pages = len(re.findall(rb"/Type\s*/Page[^s]", raw))
-    mb = f"{len(raw) / 1048576:.1f}".replace(".", "," if L in ("tr", "de", "fr") else ".")
+    mb = f"{len(raw) / 1048576:.1f}".replace(".", "," if L in ("tr", "de", "fr", "nl") else ".")
     url = f"{g.A}static/katalog/{KPDF[L]}.pdf?v=" + hashlib.md5(raw).hexdigest()[:8]
     title = f"{K['title']} 2026"
     others = " · ".join(f'<a href="{g.other(l)}" hreflang="{l}" lang="{l}">{e(M[l].NAME)}</a>' for l in LANGS if l != L)
@@ -406,7 +406,7 @@ def root_files():
 <meta name="description" content="Metursan: ölçüye özel metal kabin, pano, kiosk ve konsol imalatı. Made-to-measure metal enclosures, panels and kiosks from Istanbul since 1994.">
 <link rel="canonical" href="{D}/">{alts}<link rel="alternate" hreflang="x-default" href="{D}/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="static/style.css?v={VER['css']}">{ld(org_ld('tr'))}
-<script>(function(){{try{{if(location.search.indexOf('stay')>-1||sessionStorage.getItem('mt-stay'))return;var L=['tr','en','de','fr','ar'],n=(navigator.languages||[navigator.language||'tr']);for(var i=0;i<n.length;i++){{var c=(n[i]||'').slice(0,2).toLowerCase();if(L.indexOf(c)>-1){{location.replace(c+'/{tail()}');return}}}}location.replace('en/{tail()}')}}catch(e){{}}}})();</script>
+<script>(function(){{try{{if(location.search.indexOf('stay')>-1||sessionStorage.getItem('mt-stay'))return;var L=['tr','en','de','fr','nl','ar','ka'],n=(navigator.languages||[navigator.language||'tr']);for(var i=0;i<n.length;i++){{var c=(n[i]||'').slice(0,2).toLowerCase();if(L.indexOf(c)>-1){{location.replace(c+'/{tail()}');return}}}}location.replace('en/{tail()}')}}catch(e){{}}}})();</script>
 </head><body><main class="chooser"><div><a class="logo" href="./">{LOGO}<span>MET<b>UR</b><i>SAN</i></span></a>
 <p style="margin-top:14px;color:var(--mute)">Metal kabin, pano ve kiosk imalatı · Metal enclosures, panels and kiosks</p>
 <div class="list">{links}</div></div></main></body></html>""")

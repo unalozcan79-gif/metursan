@@ -34,9 +34,22 @@ KAT = {
             hint="نصيحة: في نافذة الطباعة اختر «حفظ بتنسيق PDF»، والورق A4، والهوامش «بلا»، وفعّل «رسومات الخلفية».", lang="اللغة", meta="كتالوج ميتورسان: {n} طرازًا في {c} فئات. خزائن ولوحات وأكشاك معدنية حسب المقاس. نزّله بصيغة PDF.",
             page_lead="مجموعتنا الكاملة من الخزائن واللوحات والأكشاك ووحدات التحكم المعدنية حسب المقاس في ملف واحد: 10 فئات و{n} طرازًا مع الصور والمواصفات.", dl="تحميل الكتالوج", open="فتح ملف PDF", others="لغات أخرى", inside="من داخل الكتالوج.", pages_n="صفحة", print_v="نسخة قابلة للطباعة"),
 }
+KAT["nl"] = dict(title="Productcatalogus", sub="Metalen behuizingen, schakelkasten, kiosken en consoles op maat", pdf="PDF downloaden / afdrukken", back="metursan.com", contents="Inhoud",
+            models="modellen", feats="Kenmerken", uses="Toepassingen", about="Over ons", why="Waarom Metursan?", services="Productiemogelijkheden",
+            cta="Vraag een offerte aan voor uw project", cta2="Alle producten worden op maat gemaakt; materiaal, afmetingen, plaatdikte en RAL-kleur worden per project bepaald.",
+            more="Details en alle foto’s", page="Pagina", tagline="METAALBEWERKING", loading="Afbeeldingen worden geladen…",
+            hint="Tip: kies in het afdrukvenster ‘Opslaan als PDF’, papier A4, marges ‘Geen’ en schakel ‘Achtergrondafbeeldingen’ in.", lang="Taal", meta="Metursan-productcatalogus: {n} modellen in {c} categorieën. Metalen behuizingen, schakelkasten, kiosken en consoles op maat. Download als pdf.",
+            page_lead="Ons complete assortiment metalen behuizingen, schakelkasten, kiosken en consoles op maat in één bestand: 10 categorieën, {n} modellen, foto’s en technische gegevens.", dl="Catalogus downloaden", open="Pdf openen", others="Andere talen", inside="Een blik in de catalogus.", pages_n="pagina's", print_v="Afdrukversie")
+KAT["ka"] = dict(title="პროდუქციის კატალოგი", sub="ზომაზე დამზადებული ლითონის კორპუსები, ფარები, კიოსკები და კონსოლები", pdf="PDF-ის ჩამოტვირთვა / ბეჭდვა", back="metursan.com", contents="სარჩევი",
+            models="მოდელი", feats="მახასიათებლები", uses="გამოყენების სფეროები", about="ჩვენ შესახებ", why="რატომ Metursan?", services="საწარმოო შესაძლებლობები",
+            cta="მოითხოვეთ ფასის შეთავაზება თქვენი პროექტისთვის", cta2="ყველა პროდუქტი ზომაზე მზადდება; მასალა, ზომები, ფურცლის სისქე და RAL ფერი პროექტის მიხედვით განისაზღვრება.",
+            more="დეტალები და ყველა ფოტო", page="გვერდი", tagline="ლითონის დამუშავება", loading="სურათები იტვირთება…",
+            hint="რჩევა: ბეჭდვის ფანჯარაში აირჩიეთ „PDF-ად შენახვა“, ქაღალდი A4, მინდვრები „არცერთი“ და ჩართეთ „ფონური გრაფიკა“.", lang="ენა", meta="Metursan-ის კატალოგი: {n} მოდელი {c} კატეგორიაში. ზომაზე დამზადებული ლითონის კორპუსები, ფარები, კიოსკები და კონსოლები. ჩამოტვირთეთ PDF.",
+            page_lead="ზომაზე დამზადებული ლითონის კორპუსების, ფარების, კიოსკებისა და კონსოლების სრული ასორტიმენტი ერთ ფაილში: 10 კატეგორია, {n} მოდელი, ფოტოები და ტექნიკური მონაცემები.", dl="კატალოგის ჩამოტვირთვა", open="PDF-ის გახსნა", others="სხვა ენები", inside="მზერა კატალოგში.", pages_n="გვერდი", print_v="საბეჭდი ვერსია")
 PER = 2  # sayfa başına ürün
 PDF = {"tr": "Metursan-Urun-Katalogu-2026-TR", "en": "Metursan-Product-Catalogue-2026-EN", "de": "Metursan-Produktkatalog-2026-DE",
-       "fr": "Metursan-Catalogue-Produits-2026-FR", "ar": "Metursan-Catalogue-2026-AR"}
+       "fr": "Metursan-Catalogue-Produits-2026-FR", "ar": "Metursan-Catalogue-2026-AR",
+       "nl": "Metursan-Productcatalogus-2026-NL", "ka": "Metursan-Katalogi-2026-KA"}
 
 def build(L, X):
     """X: build.py bağlamı (M, SITE, CATEGORIES, D, LANGS, ct, pt, img, wa, write, MARK, ld, org_ld, VER)"""

@@ -19,7 +19,7 @@ export async function onRequestPost({ request, env }) {
   if (!b.t || Date.now() - Number(b.t) < 4000) return J({ error: "fast" }, 400);
   const pid = String(b.pid || ""), rating = Math.round(Number(b.rating));
   const name = clean(b.name, 60), org = clean(b.org, 80), text = clean(b.text, 1500), pname = clean(b.pname, 160);
-  const lang = ["tr", "en", "de", "fr", "ar"].includes(b.lang) ? b.lang : "tr";
+  const lang = ["tr", "en", "de", "fr", "nl", "ar", "ka"].includes(b.lang) ? b.lang : "tr";
   if (!PID.test(pid) || !(rating >= 1 && rating <= 5) || name.length < 2 || text.length < 10) return J({ error: "invalid" }, 400);
   if ((text.match(/https?:\/\//g) || []).length > 1) return J({ error: "links" }, 400);
   const ip = request.headers.get("cf-connecting-ip") || "x";

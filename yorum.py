@@ -29,6 +29,17 @@ RV = {
             count="{n} آراء", avg="{a} من 5", stars=["سيئ جدًا", "سيئ", "متوسط", "جيد", "ممتاز"], verified="رأي عميل"),
 }
 
+RV["nl"] = dict(h="Klantbeoordelingen", none="Er zijn nog geen beoordelingen voor dit product. Schrijf als eerste een beoordeling.", write="Schrijf een beoordeling", name="Uw naam", org="Bedrijf / plaats (optioneel)",
+            rating="Uw beoordeling", text="Uw recensie", send="Beoordeling versturen", sending="Bezig met versturen…", thanks="Bedankt! Uw beoordeling wordt na goedkeuring gepubliceerd.",
+            err="Versturen mislukt. Controleer de gegevens en probeer het opnieuw.", limit="Vandaag zijn er te veel beoordelingen verstuurd. Probeer het morgen opnieuw.",
+            note="Beoordelingen worden na controle gepubliceerd. Uw naam en recensie zijn zichtbaar op de pagina; we vragen nooit om e-mail of telefoon.",
+            count="{n} beoordelingen", avg="{a} van 5", stars=["Zeer slecht", "Slecht", "Gemiddeld", "Goed", "Uitstekend"], verified="Klantbeoordeling")
+RV["ka"] = dict(h="მომხმარებელთა შეფასებები", none="ამ პროდუქტს ჯერ შეფასება არ აქვს. იყავით პირველი.", write="შეფასების დაწერა", name="თქვენი სახელი", org="კომპანია / ქალაქი (არასავალდებულო)",
+            rating="თქვენი შეფასება", text="თქვენი კომენტარი", send="შეფასების გაგზავნა", sending="იგზავნება…", thanks="გმადლობთ! თქვენი შეფასება დამტკიცების შემდეგ გამოქვეყნდება.",
+            err="გაგზავნა ვერ მოხერხდა. გადაამოწმეთ მონაცემები და სცადეთ ხელახლა.", limit="დღეს ძალიან ბევრი შეფასება გაიგზავნა. სცადეთ ხვალ.",
+            note="შეფასებები მოდერაციის შემდეგ ქვეყნდება. თქვენი სახელი და კომენტარი გვერდზე ჩანს; ელფოსტას ან ტელეფონს არ ვითხოვთ.",
+            count="{n} შეფასება", avg="{a} / 5", stars=["ძალიან ცუდი", "ცუდი", "საშუალო", "კარგი", "შესანიშნავი"], verified="მომხმარებლის შეფასება")
+
 def section(L, pid, pname):
     R = RV[L]
     stars = "".join(f'<input type="radio" name="rating" id="rv{i}" value="{i}" required><label for="rv{i}" title="{e(R["stars"][i-1])}">★</label>' for i in range(5, 0, -1))
