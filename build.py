@@ -189,7 +189,7 @@ def foot(g):
  <div class="social">{"".join(f'<a class="s-{t}" href="{u}" aria-label="{n}" title="{n}" rel="noopener me" target="_blank">{SOCIAL_SVG[k]}</a>' for n, t, u, k in SOCIAL)}<a class="s-whatsapp" href="https://wa.me/{SITE['whatsapp']}" aria-label="WhatsApp" title="WhatsApp" rel="noopener" target="_blank">{SOCIAL_SVG['WhatsApp']}</a></div><p class="social-old">{e(OLD_H[g.L])}: {' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOCIAL_OLD)}</p></div>
  <div><h2>{e(T['nav_products'])}</h2><ul>{cats}<li><a href="{g.h('urunler')}">{e(T['all'])}</a></li></ul></div>
  <div><h2>{e(T['nav_services'])}</h2><ul>{srv}</ul></div>
- <div><h2>{e(T['nav_contact'])}</h2><ul><li><a href="tel:{SITE['tel']}" dir="ltr">{SITE['phone1']}</a></li><li><a href="https://wa.me/{SITE['whatsapp']}">WhatsApp <span dir="ltr">{SITE['whatsapp_display']}</span></a></li><li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li><li>{e(SITE['street'])}, {SITE['postal']} {e(SITE['city'])}</li><li><a href="{g.h('katalog')}">{e(KAT[g.L]['title'])} (PDF)</a></li><li><a href="{g.A}llms.txt">{e(T['f_llms'])}</a></li></ul></div>
+ <div><h2>{e(T['nav_contact'])}</h2><ul><li><a href="tel:{SITE['tel']}" dir="ltr">{SITE['phone1']}</a></li><li><a href="tel:{SITE['tel_m2']}" dir="ltr">{SITE['mobile2']}</a></li><li><a href="https://wa.me/{SITE['whatsapp']}">WhatsApp <span dir="ltr">{SITE['whatsapp_display']}</span></a></li><li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li><li>{e(SITE['street'])}, {SITE['postal']} {e(SITE['city'])}</li><li><a href="{g.h('katalog')}">{e(KAT[g.L]['title'])} (PDF)</a></li><li><a href="{g.A}llms.txt">{e(T['f_llms'])}</a></li></ul></div>
 </div>
 <div class="bottom"><span>© {date.today().year} Metursan · {SITE['legal']}. {e(T['f_rights'])}</span><span class="langs">{langs}</span></div>
 <p style="padding-top:10px">{e(T['f_disc'])}</p>
@@ -362,7 +362,7 @@ def pages_static(L):
         q = quote(f"{SITE['street']} {SITE['postal']} {SITE['city']}")
         return f"""<div class="wrap st-top st-top-s"><h1 class="st-h1 ink">{e(T['contact_t'])}</h1><div class="st-intro"><p>{e(T['cta_h'])}</p><a href="{wa(T['wa_quote'])}" target="_blank" rel="noopener">{e(T['cta_wa'])} ↗</a></div></div>
 <section class="st-sec" style="padding-top:0"><div class="wrap"><div class="cgrid">
-<div class="cbox"><h2>{e(T['c_phone'])}</h2><a href="tel:{SITE['tel']}" dir="ltr">{SITE['phone1']}</a><a href="tel:{SITE['tel2']}" dir="ltr">{SITE['phone2']}</a><a href="tel:{SITE['tel3']}" dir="ltr">{SITE['phone3']}</a></div>
+<div class="cbox"><h2>{e(T['c_phone'])}</h2><a href="tel:{SITE['tel']}" dir="ltr">{SITE['phone1']}</a><a href="tel:{SITE['tel_m2']}" dir="ltr">{SITE['mobile2']}</a><a href="tel:{SITE['tel2']}" dir="ltr">{SITE['phone2']}</a><a href="tel:{SITE['tel3']}" dir="ltr">{SITE['phone3']}</a></div>
 <div class="cbox"><h2>{e(T['c_wa'])}</h2><a href="https://wa.me/{SITE['whatsapp']}" target="_blank" rel="noopener" dir="ltr">{SITE['whatsapp_display']}</a><a href="mailto:{SITE['email']}">{SITE['email']}</a></div>
 <div class="cbox"><h2>{e(T['c_addr'])}</h2><p>{e(SITE['street'])}<br>{SITE['postal']} {e(SITE['city'])}</p><a style="font-size:15px;margin-top:8px;color:var(--acc-t)" href="https://www.google.com/maps/search/?api=1&query={q}" target="_blank" rel="noopener">{e(T['c_dir'])}</a></div>
 </div><div class="map"><iframe title="{e(T['c_map'])}" loading="lazy" src="https://www.google.com/maps?q={q}&output=embed"></iframe></div></div></section>

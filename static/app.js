@@ -2,7 +2,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const T = window.T || {}, ROOT = document.body.dataset.root || "", PRETTY = document.body.dataset.pretty === "1", RTL = !!T.rtl;
-  const WA = "905308855435";
+  const WA = "905433443216";
   // İsteğe bağlı gerçek LLM uç noktası (extras/ai-worker.js). Boşsa asistan tarayıcıda yerel çalışır.
   const AI_ENDPOINT = (document.querySelector('meta[name="ai-endpoint"]') || {}).content || "";
   const link = p => ROOT + p.path + (PRETTY ? "" : "index.html");

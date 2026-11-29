@@ -104,7 +104,7 @@ def build(L, X):
     pages.append(f'''<section class="page backc">{logo("big white")}
 <div class="bc"><h2>{e(K["cta"])}</h2><p>{e(K["cta2"])}</p>
 <div class="bgrid"><div><h3>{e(K["services"])}</h3><ul>{srv}</ul></div>
-<div class="contact"><p><small>{e(M[L].UI["c_phone"])}</small><b dir="ltr">{SITE["phone1"]}</b><span dir="ltr">{SITE["phone2"]}</span></p>
+<div class="contact"><p><small>{e(M[L].UI["c_phone"])}</small><b dir="ltr">{SITE["phone1"]}</b><span dir="ltr">{SITE["mobile2"]}</span><span dir="ltr">{SITE["phone2"]}</span></p>
 <p><small>WhatsApp</small><b dir="ltr">{SITE["whatsapp_display"]}</b></p><p><small>E-mail</small><b>{SITE["email"]}</b></p>
 <p><small>{e(M[L].UI["c_addr"])}</small><span>{e(SITE["street"])}<br>{SITE["postal"]} {e(SITE["city"])}, Türkiye</span></p>
 <p><small>Web</small><b dir="ltr">metursan.com</b></p></div></div></div>
