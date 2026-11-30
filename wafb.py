@@ -1,35 +1,39 @@
-"""WhatsApp yedek temsilci: müşteri 1. numaraya WhatsApp'tan yazdıktan 60 dk sonra siteye dönerse
-(veya sayfa açık kalırsa) "Diğer temsilcimize geçilsin mi?" kutusu ile 2. numarayı gösterir."""
+"""WhatsApp düğmeleri için küçük yardımcı (tüm sayfalarda):
+1) Masaüstünde wa.me bağlantısı WhatsApp Desktop uygulamasını doğrudan açar (whatsapp://);
+   uygulama açılmazsa "WhatsApp Web'de aç" seçeneği gösterilir.
+2) Mesai dışında (Pzt–Cmt 08:30–18:30, İstanbul saati) WhatsApp'a tıklayan müşteriye,
+   mesajının ulaşacağını ve ilk mesai saatinde dönüş yapılacağını kısa bir notla söyler.
+(Eski "60 dk sonra diğer temsilci" kutusu kaldırıldı.)"""
 import json
 
 T = {
- 'tr': dict(h='Diğer temsilcimize geçilsin mi?', p='WhatsApp mesajınıza 60 dakikadır yanıt alamadıysanız diğer temsilcimize yazabilir veya arayabilirsiniz.', wa='Diğer temsilciye WhatsApp’tan yaz', call='Ara', close='Kapat', msg='Merhaba, bilgi almak istiyorum.', nw='WhatsApp uygulaması açılmadı mı?', web='WhatsApp Web’de aç'),
- 'en': dict(h='Switch to our other representative?', p='If you haven’t had a reply to your WhatsApp message within 60 minutes, you can message or call our other representative.', wa='Message the other representative', call='Call', close='Close', msg='Hello, I would like some information.', nw='WhatsApp app didn’t open?', web='Open in WhatsApp Web'),
- 'de': dict(h='Zu unserem zweiten Ansprechpartner wechseln?', p='Falls Sie seit 60 Minuten keine Antwort auf Ihre WhatsApp-Nachricht erhalten haben, schreiben oder rufen Sie unseren zweiten Ansprechpartner an.', wa='Zweiten Ansprechpartner anschreiben', call='Anrufen', close='Schließen', msg='Hallo, ich hätte gern einige Informationen.', nw='WhatsApp-App hat sich nicht geöffnet?', web='In WhatsApp Web öffnen'),
- 'fr': dict(h='Passer à notre autre conseiller ?', p='Si vous n’avez pas reçu de réponse à votre message WhatsApp depuis 60 minutes, écrivez ou appelez notre autre conseiller.', wa='Écrire à l’autre conseiller', call='Appeler', close='Fermer', msg='Bonjour, je souhaite des informations.', nw='L’application WhatsApp ne s’est pas ouverte ?', web='Ouvrir dans WhatsApp Web'),
- 'nl': dict(h='Overschakelen naar onze andere medewerker?', p='Heeft u binnen 60 minuten geen antwoord op uw WhatsApp-bericht gekregen? Stuur dan een bericht naar of bel onze andere medewerker.', wa='Stuur de andere medewerker een bericht', call='Bellen', close='Sluiten', msg='Hallo, ik wil graag wat informatie.', nw='Opende de WhatsApp-app niet?', web='Openen in WhatsApp Web'),
- 'ar': dict(h='هل تريد التحويل إلى ممثلنا الآخر؟', p='إذا لم تتلقَّ ردًا على رسالتك عبر واتساب خلال 60 دقيقة، يمكنك مراسلة ممثلنا الآخر أو الاتصال به.', wa='راسل الممثل الآخر عبر واتساب', call='اتصال', close='إغلاق', msg='مرحبًا، أود الحصول على بعض المعلومات.', nw='لم يُفتح تطبيق واتساب؟', web='افتح في واتساب ويب'),
- 'ka': dict(h='გსურთ ჩვენს სხვა წარმომადგენელთან გადასვლა?', p='თუ WhatsApp-ის შეტყობინებაზე 60 წუთის განმავლობაში პასუხი არ მიგიღიათ, მიწერეთ ან დაურეკეთ ჩვენს სხვა წარმომადგენელს.', wa='მიწერეთ სხვა წარმომადგენელს', call='დარეკვა', close='დახურვა', msg='გამარჯობა, მსურს ინფორმაციის მიღება.', nw='WhatsApp აპლიკაცია არ გაიხსნა?', web='გახსნა WhatsApp Web-ში'),
+ 'tr': dict(nw='WhatsApp uygulaması açılmadı mı?', web='WhatsApp Web’de aç', close='Kapat',
+            off='Şu an mesai dışındayız (Pzt–Cmt 08:30–18:30). Mesajınız bize ulaşır; ilk mesai saatinde dönüş yaparız.'),
+ 'en': dict(nw='WhatsApp app didn’t open?', web='Open in WhatsApp Web', close='Close',
+            off='We’re currently outside office hours (Mon–Sat 08:30–18:30, Istanbul time). Your message will reach us and we’ll reply first thing.'),
+ 'de': dict(nw='WhatsApp-App hat sich nicht geöffnet?', web='In WhatsApp Web öffnen', close='Schließen',
+            off='Wir sind gerade außerhalb der Geschäftszeiten (Mo–Sa 08:30–18:30, Istanbuler Zeit). Ihre Nachricht kommt an – wir antworten zu Arbeitsbeginn.'),
+ 'fr': dict(nw='L’application WhatsApp ne s’est pas ouverte ?', web='Ouvrir dans WhatsApp Web', close='Fermer',
+            off='Nous sommes actuellement hors horaires (lun.–sam. 08:30–18:30, heure d’Istanbul). Votre message nous parviendra ; nous répondrons dès l’ouverture.'),
+ 'nl': dict(nw='Opende de WhatsApp-app niet?', web='Openen in WhatsApp Web', close='Sluiten',
+            off='We zijn nu buiten kantooruren (ma–za 08:30–18:30, tijd Istanbul). Uw bericht komt aan; we reageren zodra we open zijn.'),
+ 'ar': dict(nw='لم يُفتح تطبيق واتساب؟', web='افتح في واتساب ويب', close='إغلاق',
+            off='نحن الآن خارج ساعات العمل (الإثنين–السبت 08:30–18:30 بتوقيت إسطنبول). ستصلنا رسالتك وسنرد عليك في أول ساعات العمل.'),
+ 'ka': dict(nw='WhatsApp აპლიკაცია არ გაიხსნა?', web='გახსნა WhatsApp Web-ში', close='დახურვა',
+            off='ახლა სამუშაო საათების გარეთ ვართ (ორშ–შაბ 08:30–18:30, სტამბოლის დროით). თქვენი შეტყობინება მოგვივა და სამუშაო დღის დასაწყისშივე გიპასუხებთ.'),
 }
 
-JS = r"""(function(){var C=window.WAFB;if(!C)return;var K='wafb',H=36e5,ua=navigator.userAgent,DESK=!/Android|iPhone|iPad|iPod|Mobile/i.test(ua)&&!(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
-function g(){try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}}
-function s(v){try{v?localStorage.setItem(K,JSON.stringify(v)):localStorage.removeItem(K)}catch(e){}}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href||'';
-if(h.indexOf('wa.me/'+C.p)>-1){var m='';try{m=new URL(h).searchParams.get('text')||''}catch(x){}s({t:Date.now(),m:m})}
-else if(h.indexOf('wa.me/'+C.s)>-1||h.indexOf('tel:'+C.st)>-1){var v=g();if(v){v.done=1;s(v)}}
-if(DESK&&!e.defaultPrevented){var u=null;try{u=new URL(h)}catch(x){}if(u&&u.hostname==='wa.me'){e.preventDefault();var ph=u.pathname.replace(/\D/g,''),tx=u.searchParams.get('text')||'',q='phone='+ph+(tx?'&text='+encodeURIComponent(tx):'');var bl=0,fb=function(){bl=1};window.addEventListener('blur',fb);document.addEventListener('visibilitychange',fb);location.href='whatsapp://send?'+q;
-setTimeout(function(){window.removeEventListener('blur',fb);document.removeEventListener('visibilitychange',fb);if(bl)return;var o=document.getElementById('wadk');if(o)o.remove();var T=C.t,n=document.createElement('div');n.id='wadk';n.setAttribute('role','status');n.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#1d1d1f;color:#fff;border-radius:999px;padding:10px 12px 10px 18px;font:14px/1.3 inherit;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.25)';
-n.innerHTML='<span>'+T.nw+'</span><a href="https://web.whatsapp.com/send?'+q+'" target="_blank" rel="noopener" style="background:#25d366;color:#fff;border-radius:999px;padding:7px 14px;font-weight:600;text-decoration:none">'+T.web+'</a><button aria-label="'+T.close+'" style="background:none;border:0;color:#aaa;font-size:15px;cursor:pointer">\u2715</button>';
-n.querySelector('button').onclick=function(){n.remove()};n.querySelector('a').onclick=function(){setTimeout(function(){n.remove()},300)};document.body.appendChild(n);setTimeout(function(){if(n.parentNode)n.remove()},12000)},1500)}}},true);
-function show(v){if(document.getElementById('wafb'))return;var T=C.t,d=document.createElement('div');d.id='wafb';d.className='wafb';d.setAttribute('role','dialog');d.setAttribute('aria-label',T.h);
-var st=document.createElement('style');st.textContent='.wafb{position:fixed;left:16px;bottom:16px;z-index:9999;max-width:340px;background:#fff;color:#1d1d1f;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.22);padding:18px 18px 16px;font:14px/1.45 inherit;animation:wafbin .35s ease}[dir=rtl] .wafb{left:auto;right:16px}.wafb b{display:block;font-size:16px;margin:0 22px 6px 0}.wafb p{margin:0 0 12px;color:#555}.wafb-b{display:flex;flex-direction:column;gap:8px}.wafb-b a{display:block;text-align:center;border-radius:999px;padding:10px 14px;font-weight:600;text-decoration:none}.wafb-wa{background:#25d366;color:#fff}.wafb-c{border:1px solid #d2d2d7;color:#1d1d1f}.wafb-x{position:absolute;top:10px;right:10px;border:0;background:none;font-size:16px;cursor:pointer;color:#888}[dir=rtl] .wafb-x{right:auto;left:10px}@keyframes wafbin{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}';
-d.innerHTML='<button class="wafb-x" aria-label="'+T.close+'">✕</button><b>'+T.h+'</b><p>'+T.p+'</p><div class="wafb-b"><a class="wafb-wa" href="https://wa.me/'+C.s+'?text='+encodeURIComponent(v.m||T.msg)+'" target="_blank" rel="noopener">'+T.wa+'</a><a class="wafb-c" href="tel:'+C.st+'"><span dir="ltr">'+T.call+' · '+C.sd+'</span></a></div>';
-document.head.appendChild(st);document.body.appendChild(d);d.querySelector('.wafb-x').onclick=function(){v.done=1;s(v);d.remove()}}
-function chk(){var v=g();if(!v||v.done)return;var a=Date.now()-v.t;if(a>7*864e5){s(null);return}if(a>=H)show(v);else setTimeout(chk,H-a+500)}
-chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();"""
+JS = r"""(function(){var C=window.WAFB;if(!C)return;var ua=navigator.userAgent,DESK=!/Android|iPhone|iPad|iPod|Mobile/i.test(ua)&&!(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+try{localStorage.removeItem('wafb')}catch(e){}
+function off(){try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var m=(+o.hour%24)*60+(+o.minute);return o.weekday==='Sun'||m<510||m>=1110}catch(e){return false}}
+function toast(id,html,ms){var o=document.getElementById(id);if(o)o.remove();var n=document.createElement('div');n.id=id;n.setAttribute('role','status');n.style.cssText='position:fixed;left:50%;transform:translateX(-50%);z-index:9999;background:#1d1d1f;color:#fff;border-radius:18px;padding:12px 12px 12px 18px;font:14px/1.4 inherit;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:min(560px,calc(100vw - 32px));bottom:'+(id==='wadk'?'24px':'96px');
+n.innerHTML=html+'<button aria-label="'+C.t.close+'" style="background:none;border:0;color:#aaa;font-size:15px;cursor:pointer;flex:none">✕</button>';n.querySelector('button').onclick=function(){n.remove()};document.body.appendChild(n);setTimeout(function(){if(n.parentNode)n.remove()},ms);return n}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var u=null;try{u=new URL(a.href)}catch(x){}if(!u||(u.hostname!=='wa.me'&&u.hostname!=='api.whatsapp.com'))return;
+if(off())toast('waoff','<span>'+C.t.off+'</span>',9000);
+if(!DESK||e.defaultPrevented)return;e.preventDefault();var ph=(u.hostname==='wa.me'?u.pathname:(u.searchParams.get('phone')||'')).replace(/\D/g,''),tx=u.searchParams.get('text')||'',q='phone='+ph+(tx?'&text='+encodeURIComponent(tx):'');
+var bl=0,fb=function(){bl=1};window.addEventListener('blur',fb);document.addEventListener('visibilitychange',fb);location.href='whatsapp://send?'+q;
+setTimeout(function(){window.removeEventListener('blur',fb);document.removeEventListener('visibilitychange',fb);if(bl)return;var n=toast('wadk','<span>'+C.t.nw+'</span><a href="https://web.whatsapp.com/send?'+q+'" target="_blank" rel="noopener" style="background:#25d366;color:#fff;border-radius:999px;padding:7px 14px;font-weight:600;text-decoration:none;white-space:nowrap">'+C.t.web+'</a>',12000);n.querySelector('a').onclick=function(){setTimeout(function(){n.remove()},300)}},1500)},true);})();"""
 
 
-def markup(L, primary, second, second_display):
-    cfg = dict(p=primary, s=second, st='+' + second, sd=second_display, t=T.get(L, T['en']))
-    return f'<script>window.WAFB={json.dumps(cfg, ensure_ascii=False)};{JS}</script>'
+def markup(L, *_):
+    return f'<script>window.WAFB={json.dumps(dict(t=T.get(L, T["en"])), ensure_ascii=False)};{JS}</script>'
