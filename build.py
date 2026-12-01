@@ -299,6 +299,27 @@ def page_all(L):
              "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": g.url(p["cat"], p["slug"]), "name": pt(p, L)[0]} for i, p in enumerate(BASEP)]})
     write(f"{L}/urunler/index.html", head(g, f"{T['all']} · Metursan", F(T["m_all_d"], n=len(BASEP)), extra, cur="urunler") + body + foot(g))
 
+# Kategori sayfalarındaki süreç videoları (video Türkçe; diğer dillerde not düşülür)
+CAT_VIDEO = {"cihaz-kutulari": "metursan-cihaz-kutusu-sureci-v2-16x9"}
+CAT_VIDEO_T = {
+ "tr": ("Süreç", "Bir cihaz kutusu nasıl doğar?", "Bilgi toplamadan mühendislik analizine, ERP ile takipten kalite formlarına kadar tüm süreç.", ""),
+ "en": ("Process", "How a device enclosure is made", "From requirements and engineering analysis to ERP tracking and quality forms.", "Video in Turkish"),
+ "de": ("Prozess", "Wie ein Gerätegehäuse entsteht", "Von der Anforderung über die Konstruktion bis zur ERP-Verfolgung und Qualitätsprüfung.", "Video auf Türkisch"),
+ "fr": ("Processus", "Comment naît un boîtier d’appareil", "Du besoin à l’analyse d’ingénierie, du suivi ERP aux fiches qualité.", "Vidéo en turc"),
+ "ar": ("العملية", "كيف يُصنع صندوق الأجهزة", "من جمع المتطلبات والتحليل الهندسي إلى المتابعة عبر نظام ERP ونماذج الجودة.", "الفيديو باللغة التركية"),
+ "nl": ("Proces", "Hoe een apparaatbehuizing ontstaat", "Van eisen en engineering tot ERP-opvolging en kwaliteitsformulieren.", "Video in het Turks"),
+ "ka": ("პროცესი", "როგორ იქმნება მოწყობილობის კორპუსი", "მოთხოვნებიდან და საინჟინრო ანალიზიდან ERP-კონტროლამდე და ხარისხის ფორმებამდე.", "ვიდეო თურქულ ენაზეა"),
+}
+
+def cat_video(g, slug):
+    v = CAT_VIDEO.get(slug)
+    if not v or not os.path.exists(os.path.join(BASE, "static", "video", v + ".mp4")):
+        return ""
+    kick, h, d, note = CAT_VIDEO_T[g.L]
+    nt = f' <span class="cv-note">· {e(note)}</span>' if note else ""
+    return f"""<section class="st-sec cat-video" id="surec"><div class="wrap"><h2 class="st-h2"><em>{e(kick)}.</em> {e(h)}</h2><p class="lead2">{e(d)}{nt}</p>
+<video class="cv" controls preload="none" playsinline poster="{g.A}static/video/metursan-cihaz-kutusu-sureci-poster.jpg" width="1920" height="1080"><source src="{g.A}static/video/{v}.mp4" type="video/mp4"></video></div></section>"""
+
 def page_cat(L, c):
     g = Pg(L, c["slug"]); T = g.T
     name, short, intro, faq = ct(c, L)
@@ -307,6 +328,7 @@ def page_cat(L, c):
 <div class="wrap st-top st-top-s"><h1 class="st-h1 ink">{e(name)}</h1><div class="st-intro"><span class="cnt">{len(c['items'])} {e(T['models'])}</span><p>{e(short)}</p><a href="{wa(F(T['wa_cat'], cat=name))}" target="_blank" rel="noopener">{e(T['cat_quote'])}</a><a href="#" data-ai>{e(T['ask_ai2'])}</a></div></div>
 {icons(g, c['slug'])}
 <section class="st-sec" id="modeller"><div class="wrap"><h2 class="st-h2"><em>{e(T['all_models'])}</em> {e(name)}</h2><p class="lead2">{e(intro)}</p><div class="st-grid">{grid}</div></div></section>
+{cat_video(g, c['slug'])}
 <section class="st-sec st-faq"><div class="wrap"><h2 class="st-h2"><em>{e(T['faq_t'])}</em> {e(name)}</h2>{faq_html(faq)}</div></section>
 {why_row(g)}</div>"""
     extra = crumbs_ld([(T["home"], g.url()), (T["nav_products"], g.url("urunler")), (name, g.url(c["slug"]))]) + faq_ld(faq, L) + ld({
