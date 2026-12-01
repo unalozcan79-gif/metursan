@@ -262,7 +262,7 @@ def page_home(L):
     kurl = f"{g.A}static/katalog/{KPDF[L]}.pdf?v=" + hashlib.md5(kraw).hexdigest()[:8]
     fan = "".join(f'<img class="f{i}" src="{g.A}static/katalog/{L}-{i}.webp" alt="" loading="lazy" width="620" height="878">' for i in (2, 1, 0))
     katband = f"""<div class="wrap"><div class="st-kat"><div class="st-kat-tx"><span class="st-kat-eb">PDF</span><h2>2026 {e(K['title'])}</h2><p>{e(KH['p'])}</p>
-<div class="st-kat-btns"><a class="st-kat-btn" href="{kurl}" target="_blank" rel="noopener">{e(K['dl'])} ↗</a><a class="st-kat-lnk" href="{g.h('katalog')}#diger">{e(KH['x'])} →</a></div></div>
+<div class="st-kat-btns"><a class="st-kat-btn" href="{g.h('katalog')}">{e(KH['b'])} →</a><a class="st-kat-lnk" href="{g.h('katalog')}#diger">{e(KH['x'])} →</a></div></div>
 <a class="st-kat-fan" href="{g.h('katalog')}" aria-label="{e(K['title'])}">{fan}</a></div></div>"""
     body = f"""<div class="st">
 <div class="wrap st-top"><h1 class="st-h1"><span dir="ltr">Metursan</span><small>{e(T['tagline'])}</small></h1>

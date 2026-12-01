@@ -61,13 +61,13 @@ EXTRA = {
 }
 # Ana sayfa katalog bandı
 HOME = {
- "tr": dict(p="Tüm modellerimiz tek bir PDF’te.", x="Pres Kabinleri kataloğu"),
- "en": dict(p="Our full range in a single PDF.", x="Press Cabins catalogue"),
- "de": dict(p="Unser gesamtes Sortiment in einem PDF.", x="Katalog Pressenkabinen"),
- "fr": dict(p="Toute notre gamme dans un seul PDF.", x="Catalogue cabines de presse"),
- "ar": dict(p="جميع طرازاتنا في ملف PDF واحد.", x="كتالوج كبائن المكابس"),
- "nl": dict(p="Ons complete assortiment in één pdf.", x="Catalogus perscabines"),
- "ka": dict(p="ჩვენი სრული ასორტიმენტი ერთ PDF-ში.", x="წნეხის კაბინების კატალოგი"),
+ "tr": dict(b="Kataloğu incele", p="Tüm modellerimiz tek bir PDF’te.", x="Pres Kabinleri kataloğu"),
+ "en": dict(b="View catalogue", p="Our full range in a single PDF.", x="Press Cabins catalogue"),
+ "de": dict(b="Katalog ansehen", p="Unser gesamtes Sortiment in einem PDF.", x="Katalog Pressenkabinen"),
+ "fr": dict(b="Voir le catalogue", p="Toute notre gamme dans un seul PDF.", x="Catalogue cabines de presse"),
+ "ar": dict(b="عرض الكتالوج", p="جميع طرازاتنا في ملف PDF واحد.", x="كتالوج كبائن المكابس"),
+ "nl": dict(b="Catalogus bekijken", p="Ons complete assortiment in één pdf.", x="Catalogus perscabines"),
+ "ka": dict(b="კატალოგის ნახვა", p="ჩვენი სრული ასორტიმენტი ერთ PDF-ში.", x="წნეხის კაბინების კატალოგი"),
 }
 PER = 2  # sayfa başına ürün
 PDF = {"tr": "Metursan-Urun-Katalogu-2026-TR", "en": "Metursan-Product-Catalogue-2026-EN", "de": "Metursan-Produktkatalog-2026-DE",
