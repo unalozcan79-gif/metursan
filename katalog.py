@@ -47,7 +47,9 @@ KAT["ka"] = dict(title="პროდუქციის კატალოგი"
             hint="რჩევა: ბეჭდვის ფანჯარაში აირჩიეთ „PDF-ად შენახვა“, ქაღალდი A4, მინდვრები „არცერთი“ და ჩართეთ „ფონური გრაფიკა“.", lang="ენა", meta="Metursan-ის კატალოგი: {n} მოდელი {c} კატეგორიაში. ზომაზე დამზადებული ლითონის კორპუსები, ფარები, კიოსკები და კონსოლები. ჩამოტვირთეთ PDF.",
             page_lead="ზომაზე დამზადებული ლითონის კორპუსების, ფარების, კიოსკებისა და კონსოლების სრული ასორტიმენტი ერთ ფაილში: 10 კატეგორია, {n} მოდელი, ფოტოები და ტექნიკური მონაცემები.", dl="კატალოგის ჩამოტვირთვა", open="PDF-ის გახსნა", others="სხვა ენები", inside="მზერა კატალოგში.", pages_n="გვერდი", print_v="საბეჭდი ვერსია")
 # Ek kataloglar (katalog sayfasında ana kataloğun altında listelenir)
-EXTRA_PDF = "Metursan-Pres-Kabinleri-Katalogu-2026-TR"
+EXTRA_PDF = {"tr": "Metursan-Pres-Kabinleri-Katalogu-2026-TR", "en": "Metursan-Press-Cabins-Catalogue-2026-EN", "de": "Metursan-Pressenkabinen-Katalog-2026-DE",
+             "fr": "Metursan-Cabines-de-Presse-Catalogue-2026-FR", "nl": "Metursan-Perscabines-Catalogus-2026-NL", "ar": "Metursan-Press-Cabins-Catalogue-2026-AR",
+             "ka": "Metursan-Press-Cabins-Katalogi-2026-KA"}
 EXTRA = {
  "tr": dict(h="Diğer kataloglar", t="Pres Kabinleri · Ses İzolasyon Kataloğu", d="Pres hatları için ses izolasyon kabinleri: akustik katmanlar, taşıyıcı yapı, teknik özellikler ve sahadan uygulamalar.", lng="Türkçe"),
  "en": dict(h="More catalogues", t="Press Cabins · Sound Insulation Catalogue", d="Sound insulation cabins for press lines: acoustic layers, load-bearing structure, specifications and installations.", lng="Turkish"),

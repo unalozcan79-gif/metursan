@@ -384,18 +384,18 @@ def pages_static(L):
 def extra_catalogs(g):
     """Ana kataloğun altında ek kataloglar (ör. Pres Kabinleri kataloğu)"""
     L, K, X = g.L, KAT[g.L], KEXTRA[g.L]
-    pf = os.path.join(BASE, "static", "katalog", KEXTRA_PDF + ".pdf")
+    pf = os.path.join(BASE, "static", "katalog", KEXTRA_PDF[L] + ".pdf")
     if not os.path.exists(pf):
         return ""
     raw = open(pf, "rb").read()
     pages = len(re.findall(rb"/Type\s*/Page[^s]", raw))
     mb = f"{len(raw) / 1048576:.1f}".replace(".", "," if L in ("tr", "de", "fr", "nl") else ".")
-    url = f"{g.A}static/katalog/{KEXTRA_PDF}.pdf?v=" + hashlib.md5(raw).hexdigest()[:8]
-    thumbs = "".join(f'<a href="{url}" target="_blank" rel="noopener"><img src="{g.A}static/katalog/pres-{i}.webp" alt="{e(X["t"])} · {e(K["page"])} {p}" loading="lazy" width="720" height="900"></a>'
+    url = f"{g.A}static/katalog/{KEXTRA_PDF[L]}.pdf?v=" + hashlib.md5(raw).hexdigest()[:8]
+    thumbs = "".join(f'<a href="{url}" target="_blank" rel="noopener"><img src="{g.A}static/katalog/pres-{L}-{i}.webp" alt="{e(X["t"])} · {e(K["page"])} {p}" loading="lazy" width="720" height="900"></a>'
                      for i, p in [(1, 4), (2, 6), (3, 10)])
     return f"""<section class="st-sec kat2" id="diger"><div class="wrap"><h2 class="st-h2"><em>{e(X['h'])}</em></h2>
-<div class="kat kat-x"><a class="kat-cover" href="{url}" target="_blank" rel="noopener"><img src="{g.A}static/katalog/pres-0.webp" alt="{e(X['t'])}" width="720" height="900" loading="lazy"></a>
-<div class="kat-tx"><p class="pd-eb">PDF · {pages} {e(K['pages_n'])} · <span dir="ltr">{mb} MB</span> · {e(X['lng'])}</p><h3>{e(X['t'])}</h3><p class="pd-sum">{e(X['d'])}</p>
+<div class="kat kat-x"><a class="kat-cover" href="{url}" target="_blank" rel="noopener"><img src="{g.A}static/katalog/pres-{L}-0.webp" alt="{e(X['t'])}" width="720" height="900" loading="lazy"></a>
+<div class="kat-tx"><p class="pd-eb">PDF · {pages} {e(K['pages_n'])} · <span dir="ltr">{mb} MB</span></p><h3>{e(X['t'])}</h3><p class="pd-sum">{e(X['d'])}</p>
 <div class="pd-btns"><a class="btn btn-p" href="{url}" download>{e(K['dl'])} ↓</a><a class="btn btn-s" href="{url}" target="_blank" rel="noopener">{e(K['open'])}</a></div>
 <div class="kat-pages">{thumbs}</div></div></div></div></section>"""
 
