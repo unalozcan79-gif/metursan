@@ -371,6 +371,9 @@ footer .langs{display:flex;gap:6px;flex-wrap:wrap}
 .kat-pages{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
 .kat-pages img{width:100%;height:auto;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.1);transition:transform .3s}
 .kat-pages a:hover img{transform:translateY(-3px)}
+.kat-x{grid-template-columns:minmax(0,320px) 1fr;align-items:start;margin-top:22px}
+.kat-x h3{font-size:clamp(26px,2.6vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.kat-x .kat-pages{margin-top:28px;gap:14px}
 @media (max-width:860px){.kat{grid-template-columns:1fr}.kat-cover{max-width:420px}.kat-pages{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
 
 .social a{color:#fff;border-color:transparent}

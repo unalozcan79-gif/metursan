@@ -89,7 +89,7 @@ SOCIAL_SVG = {k: v.replace('<svg viewBox="0 0 24 24"', '<svg width="18" height="
 def wa(text): return f"https://wa.me/{SITE['whatsapp']}?text=" + quote(text)
 def tail(): return "" if PRETTY else "index.html"
 import hashlib, re
-from katalog import KAT, PDF as KPDF
+from katalog import KAT, PDF as KPDF, EXTRA as KEXTRA, EXTRA_PDF as KEXTRA_PDF
 from yorum import section as review_section, js_strings as review_js
 from wafb import markup as wafb_markup  # WhatsApp: masaüstü uygulama + mesai dışı notu
 def _v(f): return hashlib.md5(open(os.path.join(BASE, "static", f), "rb").read()).hexdigest()[:8]
@@ -372,6 +372,24 @@ def pages_static(L):
     simple(L, "hakkimizda", T["about_t"], T["m_about_d"], about, "hakkimizda")
     simple(L, "iletisim", T["contact_t"], F(T["m_contact_d"], **CTX), contact, "iletisim")
 
+def extra_catalogs(g):
+    """Ana kataloğun altında ek kataloglar (ör. Pres Kabinleri kataloğu)"""
+    L, K, X = g.L, KAT[g.L], KEXTRA[g.L]
+    pf = os.path.join(BASE, "static", "katalog", KEXTRA_PDF + ".pdf")
+    if not os.path.exists(pf):
+        return ""
+    raw = open(pf, "rb").read()
+    pages = len(re.findall(rb"/Type\s*/Page[^s]", raw))
+    mb = f"{len(raw) / 1048576:.1f}".replace(".", "," if L in ("tr", "de", "fr", "nl") else ".")
+    url = f"{g.A}static/katalog/{KEXTRA_PDF}.pdf?v=" + hashlib.md5(raw).hexdigest()[:8]
+    thumbs = "".join(f'<a href="{url}" target="_blank" rel="noopener"><img src="{g.A}static/katalog/pres-{i}.webp" alt="{e(X["t"])} · {e(K["page"])} {p}" loading="lazy" width="720" height="900"></a>'
+                     for i, p in [(1, 3), (2, 4), (3, 7)])
+    return f"""<section class="st-sec kat2"><div class="wrap"><h2 class="st-h2"><em>{e(X['h'])}</em></h2>
+<div class="kat kat-x"><a class="kat-cover" href="{url}" target="_blank" rel="noopener"><img src="{g.A}static/katalog/pres-0.webp" alt="{e(X['t'])}" width="720" height="900" loading="lazy"></a>
+<div class="kat-tx"><p class="pd-eb">PDF · {pages} {e(K['pages_n'])} · <span dir="ltr">{mb} MB</span> · {e(X['lng'])}</p><h3>{e(X['t'])}</h3><p class="pd-sum">{e(X['d'])}</p>
+<div class="pd-btns"><a class="btn btn-p" href="{url}" download>{e(K['dl'])} ↓</a><a class="btn btn-s" href="{url}" target="_blank" rel="noopener">{e(K['open'])}</a></div>
+<div class="kat-pages">{thumbs}</div></div></div></div></section>"""
+
 def page_catalog(L):
     """Katalog sayfası (reyonfix düzeni): kapak, indirme düğmeleri, iç sayfalardan örnekler"""
     g = Pg(L, "katalog"); T = g.T; K = KAT[L]
@@ -391,6 +409,7 @@ def page_catalog(L):
 <div class="pd-btns"><a class="btn btn-p" href="{url}" download>{e(K['dl'])} ↓</a><a class="btn btn-s" href="{url}" target="_blank" rel="noopener">{e(K['open'])}</a></div>
 <p class="kat-note">{e(K['others'])}: {others}</p></div></div>
 <section class="st-sec"><div class="wrap"><h2 class="st-h2"><em>{e(K['inside'])}</em></h2><div class="kat-pages">{thumbs}</div></div></section>
+{extra_catalogs(g)}
 {why_row(g)}</div>"""
     extra = crumbs_ld([(T["home"], g.url()), (navcat, g.url("katalog"))]) + ld({"@context": "https://schema.org", "@type": "DigitalDocument", "name": title, "inLanguage": L,
              "encodingFormat": "application/pdf", "url": D + f"/static/katalog/{KPDF[L]}.pdf", "numberOfPages": pages, "publisher": {"@id": D + "/#org"}})

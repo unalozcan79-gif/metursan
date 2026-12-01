@@ -46,6 +46,17 @@ KAT["ka"] = dict(title="პროდუქციის კატალოგი"
             more="დეტალები და ყველა ფოტო", page="გვერდი", tagline="ლითონის დამუშავება", loading="სურათები იტვირთება…",
             hint="რჩევა: ბეჭდვის ფანჯარაში აირჩიეთ „PDF-ად შენახვა“, ქაღალდი A4, მინდვრები „არცერთი“ და ჩართეთ „ფონური გრაფიკა“.", lang="ენა", meta="Metursan-ის კატალოგი: {n} მოდელი {c} კატეგორიაში. ზომაზე დამზადებული ლითონის კორპუსები, ფარები, კიოსკები და კონსოლები. ჩამოტვირთეთ PDF.",
             page_lead="ზომაზე დამზადებული ლითონის კორპუსების, ფარების, კიოსკებისა და კონსოლების სრული ასორტიმენტი ერთ ფაილში: 10 კატეგორია, {n} მოდელი, ფოტოები და ტექნიკური მონაცემები.", dl="კატალოგის ჩამოტვირთვა", open="PDF-ის გახსნა", others="სხვა ენები", inside="მზერა კატალოგში.", pages_n="გვერდი", print_v="საბეჭდი ვერსია")
+# Ek kataloglar (katalog sayfasında ana kataloğun altında listelenir)
+EXTRA_PDF = "Metursan-Pres-Kabinleri-Katalogu-2026-TR"
+EXTRA = {
+ "tr": dict(h="Diğer kataloglar", t="Pres Kabinleri · Ses İzolasyon Kataloğu", d="Pres hatları için ses izolasyon kabinleri: akustik katmanlar, taşıyıcı yapı, teknik özellikler ve sahadan uygulamalar.", lng="Türkçe"),
+ "en": dict(h="More catalogues", t="Press Cabins · Sound Insulation Catalogue", d="Sound insulation cabins for press lines: acoustic layers, load-bearing structure, specifications and installations.", lng="Turkish"),
+ "de": dict(h="Weitere Kataloge", t="Pressenkabinen · Schallschutz-Katalog", d="Schallschutzkabinen für Pressenlinien: Akustikschichten, Tragstruktur, technische Daten und Referenzen.", lng="Türkisch"),
+ "fr": dict(h="Autres catalogues", t="Cabines de presse · Catalogue isolation acoustique", d="Cabines d’isolation acoustique pour lignes de presses : couches acoustiques, ossature, caractéristiques et réalisations.", lng="Turc"),
+ "ar": dict(h="كتالوجات أخرى", t="كبائن المكابس · كتالوج العزل الصوتي", d="كبائن عزل صوتي لخطوط المكابس: الطبقات الصوتية والهيكل الحامل والمواصفات والتطبيقات.", lng="التركية"),
+ "nl": dict(h="Meer catalogi", t="Perscabines · Catalogus geluidsisolatie", d="Geluidsisolerende cabines voor perslijnen: akoestische lagen, draagconstructie, specificaties en projecten.", lng="Turks"),
+ "ka": dict(h="სხვა კატალოგები", t="წნეხის კაბინები · ხმის იზოლაციის კატალოგი", d="ხმის საიზოლაციო კაბინები წნეხის ხაზებისთვის: აკუსტიკური ფენები, მზიდი კონსტრუქცია, მახასიათებლები და პროექტები.", lng="თურქული"),
+}
 PER = 2  # sayfa başına ürün
 PDF = {"tr": "Metursan-Urun-Katalogu-2026-TR", "en": "Metursan-Product-Catalogue-2026-EN", "de": "Metursan-Produktkatalog-2026-DE",
        "fr": "Metursan-Catalogue-Produits-2026-FR", "ar": "Metursan-Catalogue-2026-AR",
