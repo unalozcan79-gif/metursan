@@ -371,6 +371,25 @@ footer .langs{display:flex;gap:6px;flex-wrap:wrap}
 .kat-pages{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
 .kat-pages img{width:100%;height:auto;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.1);transition:transform .3s}
 .kat-pages a:hover img{transform:translateY(-3px)}
+/* ana sayfa katalog bandı */
+.st-kat{position:relative;overflow:hidden;margin-top:clamp(36px,5vw,56px);border-radius:28px;background:radial-gradient(120% 140% at 100% 0%,#2a2f36 0%,#15181c 55%,#0f1114 100%);color:#fff;min-height:500px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center}
+.st-kat-tx{padding:clamp(36px,6vw,72px);position:relative;z-index:2}
+.st-kat-eb{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;color:#ffb27a;border:1px solid rgba(255,178,122,.55);border-radius:980px;padding:5px 13px;margin-bottom:24px}
+.st-kat h2{font-size:clamp(36px,4.6vw,60px);font-weight:600;letter-spacing:-.035em;line-height:1.04;color:#fff}
+.st-kat-tx p{font-size:clamp(18px,1.7vw,21px);color:#c9cdd3;margin-top:12px}
+.st-kat-btns{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:30px}
+.st-kat-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#111;border-radius:980px;padding:14px 26px;font-size:17px;font-weight:500;transition:transform .2s,background .2s}
+.st-kat-btn:hover{background:var(--acc);color:#fff;text-decoration:none}
+.st-kat-lnk{color:#ffb27a;font-size:16px;font-weight:500}
+.st-kat-fan{position:relative;align-self:stretch;min-height:440px;display:block}
+.st-kat-fan img{position:absolute;width:clamp(230px,24vw,330px);height:auto;border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.st-kat-fan .f0{left:8%;top:16%;transform:rotate(-7deg);z-index:3}
+.st-kat-fan .f1{left:36%;top:7%;transform:rotate(3deg);z-index:2}
+.st-kat-fan .f2{left:60%;top:3%;transform:rotate(11deg);z-index:1;opacity:.92}
+.st-kat:hover .f0{transform:rotate(-9deg) translateY(-8px)}
+.st-kat:hover .f1{transform:rotate(4deg) translate(10px,-4px)}
+.st-kat:hover .f2{transform:rotate(14deg) translate(20px,0)}
+@media (max-width:860px){.st-kat{grid-template-columns:1fr;min-height:0}.st-kat-tx{padding-bottom:8px}.st-kat-fan{min-height:300px;margin:0 0 -40px}.st-kat-fan img{width:44vw;max-width:240px}.st-kat-fan .f0{left:6%;top:10%}.st-kat-fan .f1{left:30%;top:4%}.st-kat-fan .f2{left:52%;top:2%}}
 .kat-x{grid-template-columns:minmax(0,320px) 1fr;align-items:start;margin-top:22px}
 .kat-x h3{font-size:clamp(26px,2.6vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
 .kat-x .kat-pages{margin-top:28px;gap:14px}

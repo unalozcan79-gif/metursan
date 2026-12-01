@@ -89,7 +89,7 @@ SOCIAL_SVG = {k: v.replace('<svg viewBox="0 0 24 24"', '<svg width="18" height="
 def wa(text): return f"https://wa.me/{SITE['whatsapp']}?text=" + quote(text)
 def tail(): return "" if PRETTY else "index.html"
 import hashlib, re
-from katalog import KAT, PDF as KPDF, EXTRA as KEXTRA, EXTRA_PDF as KEXTRA_PDF
+from katalog import KAT, PDF as KPDF, EXTRA as KEXTRA, EXTRA_PDF as KEXTRA_PDF, HOME as KHOME
 from yorum import section as review_section, js_strings as review_js
 from wafb import markup as wafb_markup  # WhatsApp: masaüstü uygulama + mesai dışı notu
 def _v(f): return hashlib.md5(open(os.path.join(BASE, "static", f), "rb").read()).hexdigest()[:8]
@@ -256,6 +256,14 @@ def page_home(L):
     banner = f"""<div class="wrap"><div class="st-banner"><div><span class="eb">{e(T['b_eb'])}</span><h3>{e(T['b_h'])}</h3><p>{e(T['b_p'])}</p><button class="lnk" data-ai>{e(T['b_btn'])} {SPARK.replace('<svg', '<svg width=18 height=18')}</button></div>
 <div class="st-bk" aria-hidden="true">{''.join(f'<img class="p{i}" src="{img(x, 640)}" alt="" loading="lazy">' for i, x in enumerate(bimgs))}</div></div></div>"""
     ql = "".join(f'<a href="{g.h(c["slug"])}">{e(ct(c, L)[0])}</a>' for c in CATEGORIES)
+    # katalog bandı (reyonfix düzeni): solda başlık ve indirme düğmesi, sağda yelpaze gibi açılmış sayfalar
+    K, KH = KAT[L], KHOME[L]
+    kraw = open(os.path.join(BASE, "static", "katalog", KPDF[L] + ".pdf"), "rb").read()
+    kurl = f"{g.A}static/katalog/{KPDF[L]}.pdf?v=" + hashlib.md5(kraw).hexdigest()[:8]
+    fan = "".join(f'<img class="f{i}" src="{g.A}static/katalog/{L}-{i}.webp" alt="" loading="lazy" width="620" height="878">' for i in (2, 1, 0))
+    katband = f"""<div class="wrap"><div class="st-kat"><div class="st-kat-tx"><span class="st-kat-eb">PDF</span><h2>2026 {e(K['title'])}</h2><p>{e(KH['p'])}</p>
+<div class="st-kat-btns"><a class="st-kat-btn" href="{kurl}" target="_blank" rel="noopener">{e(K['dl'])} ↗</a><a class="st-kat-lnk" href="{g.h('katalog')}#diger">{e(KH['x'])} →</a></div></div>
+<a class="st-kat-fan" href="{g.h('katalog')}" aria-label="{e(K['title'])}">{fan}</a></div></div>"""
     body = f"""<div class="st">
 <div class="wrap st-top"><h1 class="st-h1"><span dir="ltr">Metursan</span><small>{e(T['tagline'])}</small></h1>
 <div class="st-intro"><p>{e(T['intro'])}</p><a href="{wa(T['wa_expert'])}" target="_blank" rel="noopener">{e(T['expert'])}</a><a href="#" data-ai>{e(T['ask_ai'])}</a></div></div>
@@ -263,6 +271,7 @@ def page_home(L):
 <div class="wrap st-pads" style="margin-top:-18px"><button class="st-pad" data-dir="-1" aria-label="‹">‹</button><button class="st-pad" data-dir="1" aria-label="›">›</button></div>
 {sec(T['s_cats'], row(cats))}
 {sec(T['s_new'], row(newest), "st-acc")}
+{katband}
 {catrow("kiosk-ve-totem", T['s_kiosk'])}
 {catrow("gemi-ve-kontrol-konsollari", T['s_ship'])}
 {catrow("endustriyel-kabinler", T['s_cab'])}
@@ -384,7 +393,7 @@ def extra_catalogs(g):
     url = f"{g.A}static/katalog/{KEXTRA_PDF}.pdf?v=" + hashlib.md5(raw).hexdigest()[:8]
     thumbs = "".join(f'<a href="{url}" target="_blank" rel="noopener"><img src="{g.A}static/katalog/pres-{i}.webp" alt="{e(X["t"])} · {e(K["page"])} {p}" loading="lazy" width="720" height="900"></a>'
                      for i, p in [(1, 3), (2, 4), (3, 7)])
-    return f"""<section class="st-sec kat2"><div class="wrap"><h2 class="st-h2"><em>{e(X['h'])}</em></h2>
+    return f"""<section class="st-sec kat2" id="diger"><div class="wrap"><h2 class="st-h2"><em>{e(X['h'])}</em></h2>
 <div class="kat kat-x"><a class="kat-cover" href="{url}" target="_blank" rel="noopener"><img src="{g.A}static/katalog/pres-0.webp" alt="{e(X['t'])}" width="720" height="900" loading="lazy"></a>
 <div class="kat-tx"><p class="pd-eb">PDF · {pages} {e(K['pages_n'])} · <span dir="ltr">{mb} MB</span> · {e(X['lng'])}</p><h3>{e(X['t'])}</h3><p class="pd-sum">{e(X['d'])}</p>
 <div class="pd-btns"><a class="btn btn-p" href="{url}" download>{e(K['dl'])} ↓</a><a class="btn btn-s" href="{url}" target="_blank" rel="noopener">{e(K['open'])}</a></div>

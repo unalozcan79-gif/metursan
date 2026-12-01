@@ -57,6 +57,16 @@ EXTRA = {
  "nl": dict(h="Meer catalogi", t="Perscabines · Catalogus geluidsisolatie", d="Geluidsisolerende cabines voor perslijnen: akoestische lagen, draagconstructie, specificaties en projecten.", lng="Turks"),
  "ka": dict(h="სხვა კატალოგები", t="წნეხის კაბინები · ხმის იზოლაციის კატალოგი", d="ხმის საიზოლაციო კაბინები წნეხის ხაზებისთვის: აკუსტიკური ფენები, მზიდი კონსტრუქცია, მახასიათებლები და პროექტები.", lng="თურქული"),
 }
+# Ana sayfa katalog bandı
+HOME = {
+ "tr": dict(p="Tüm modellerimiz tek bir PDF’te.", x="Pres Kabinleri kataloğu"),
+ "en": dict(p="Our full range in a single PDF.", x="Press Cabins catalogue"),
+ "de": dict(p="Unser gesamtes Sortiment in einem PDF.", x="Katalog Pressenkabinen"),
+ "fr": dict(p="Toute notre gamme dans un seul PDF.", x="Catalogue cabines de presse"),
+ "ar": dict(p="جميع طرازاتنا في ملف PDF واحد.", x="كتالوج كبائن المكابس"),
+ "nl": dict(p="Ons complete assortiment in één pdf.", x="Catalogus perscabines"),
+ "ka": dict(p="ჩვენი სრული ასორტიმენტი ერთ PDF-ში.", x="წნეხის კაბინების კატალოგი"),
+}
 PER = 2  # sayfa başına ürün
 PDF = {"tr": "Metursan-Urun-Katalogu-2026-TR", "en": "Metursan-Product-Catalogue-2026-EN", "de": "Metursan-Produktkatalog-2026-DE",
        "fr": "Metursan-Catalogue-Produits-2026-FR", "ar": "Metursan-Catalogue-2026-AR",
