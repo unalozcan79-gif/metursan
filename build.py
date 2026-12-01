@@ -392,7 +392,7 @@ def extra_catalogs(g):
     mb = f"{len(raw) / 1048576:.1f}".replace(".", "," if L in ("tr", "de", "fr", "nl") else ".")
     url = f"{g.A}static/katalog/{KEXTRA_PDF}.pdf?v=" + hashlib.md5(raw).hexdigest()[:8]
     thumbs = "".join(f'<a href="{url}" target="_blank" rel="noopener"><img src="{g.A}static/katalog/pres-{i}.webp" alt="{e(X["t"])} · {e(K["page"])} {p}" loading="lazy" width="720" height="900"></a>'
-                     for i, p in [(1, 3), (2, 4), (3, 7)])
+                     for i, p in [(1, 4), (2, 5), (3, 8)])
     return f"""<section class="st-sec kat2" id="diger"><div class="wrap"><h2 class="st-h2"><em>{e(X['h'])}</em></h2>
 <div class="kat kat-x"><a class="kat-cover" href="{url}" target="_blank" rel="noopener"><img src="{g.A}static/katalog/pres-0.webp" alt="{e(X['t'])}" width="720" height="900" loading="lazy"></a>
 <div class="kat-tx"><p class="pd-eb">PDF · {pages} {e(K['pages_n'])} · <span dir="ltr">{mb} MB</span> · {e(X['lng'])}</p><h3>{e(X['t'])}</h3><p class="pd-sum">{e(X['d'])}</p>
