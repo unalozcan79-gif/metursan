@@ -300,7 +300,7 @@ def page_all(L):
     write(f"{L}/urunler/index.html", head(g, f"{T['all']} · Metursan", F(T["m_all_d"], n=len(BASEP)), extra, cur="urunler") + body + foot(g))
 
 # Kategori sayfalarındaki süreç videoları (video Türkçe; diğer dillerde not düşülür)
-CAT_VIDEO = {"cihaz-kutulari": "metursan-cihaz-kutusu-sureci-v2-16x9"}
+CAT_VIDEO = {"cihaz-kutulari": "metursan-cihaz-kutusu-sureci-v3-16x9"}
 CAT_VIDEO_T = {
  "tr": ("Süreç", "Bir cihaz kutusu nasıl doğar?", "Bilgi toplamadan mühendislik analizine, ERP ile takipten kalite formlarına kadar tüm süreç.", ""),
  "en": ("Process", "How a device enclosure is made", "From requirements and engineering analysis to ERP tracking and quality forms.", "Video in Turkish"),
@@ -418,14 +418,13 @@ def extra_catalogs(g):
         mb = f"{len(raw) / 1048576:.1f}".replace(".", "," if L in ("tr", "de", "fr", "nl") else ".")
         url = f"{g.A}static/katalog/{pdf}.pdf?v=" + hashlib.md5(raw).hexdigest()[:8]
         thumbs = "".join(f'<a href="{url}" target="_blank" rel="noopener"><img src="{g.A}static/katalog/{pre}-{L}-{i}.webp" alt="{e(X["t"])} · {e(K["page"])} {p}" loading="lazy" width="720" height="{th}"></a>' for i, p in pg)
-        blocks.append(f"""<div class="kat kat-x" id="{pre}-katalog"><a class="kat-cover" href="{url}" target="_blank" rel="noopener"><img src="{g.A}static/katalog/{pre}-{L}-0.webp" alt="{e(X['t'])}" width="720" height="{th}" loading="lazy"></a>
-<div class="kat-tx"><p class="pd-eb">PDF · {pages} {e(K['pages_n'])} · <span dir="ltr">{mb} MB</span></p><h3>{e(X['t'])}</h3><p class="pd-sum">{e(X['d'])}</p>
-<div class="pd-btns"><a class="btn btn-p" href="{url}" download>{e(K['dl'])} ↓</a><a class="btn btn-s" href="{url}" target="_blank" rel="noopener">{e(K['open'])}</a></div>
-<div class="kat-pages">{thumbs}</div></div></div>""")
+        blocks.append(f"""<article class="kc" id="{pre}-katalog"><a class="kc-cover" href="{url}" target="_blank" rel="noopener"><img src="{g.A}static/katalog/{pre}-{L}-0.webp" alt="{e(X['t'])}" width="720" height="{th}" loading="lazy"></a>
+<div class="kc-tx"><p class="kc-meta">PDF · {pages} {e(K['pages_n'])} · <span dir="ltr">{mb} MB</span></p><h3>{e(X['t'])}</h3><p class="kc-d">{e(X['d'])}</p>
+<div class="kc-btns"><a class="btn btn-p" href="{url}" download>{e(K['dl'])} ↓</a><a class="btn btn-s" href="{url}" target="_blank" rel="noopener">{e(K['open'])}</a></div></div></article>""")
     if not blocks:
         return ""
     return f"""<section class="st-sec kat2" id="diger"><div class="wrap"><h2 class="st-h2"><em>{e(KEXTRA[L]['h'])}</em></h2>
-{"".join(blocks)}</div></section>"""
+<div class="kc-grid">{"".join(blocks)}</div></div></section>"""
 
 def page_catalog(L):
     """Katalog sayfası (reyonfix düzeni): kapak, indirme düğmeleri, iç sayfalardan örnekler"""
