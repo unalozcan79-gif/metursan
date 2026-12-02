@@ -59,6 +59,21 @@ EXTRA = {
  "nl": dict(h="Meer catalogi", t="Perscabines · Catalogus geluidsisolatie", d="Geluidsisolerende cabines voor perslijnen: akoestische lagen, draagconstructie, specificaties en projecten.", lng="Turks"),
  "ka": dict(h="სხვა კატალოგები", t="წნეხის კაბინები · ხმის იზოლაციის კატალოგი", d="ხმის საიზოლაციო კაბინები წნეხის ხაზებისთვის: აკუსტიკური ფენები, მზიდი კონსტრუქცია, მახასიათებლები და პროექტები.", lng="თურქული"),
 }
+
+# Kiosk ve totem kataloğu (ikinci ek katalog)
+KIOSK_PDF = {"tr": "Metursan-Kiosk-Katalogu-2026-TR", "en": "Metursan-Kiosk-Catalogue-2026-EN", "de": "Metursan-Kiosk-Katalog-2026-DE",
+             "fr": "Metursan-Catalogue-Bornes-2026-FR", "nl": "Metursan-Kiosk-Catalogus-2026-NL", "ar": "Metursan-Kiosk-Catalogue-2026-AR",
+             "ka": "Metursan-Kiosk-Katalogi-2026-KA"}
+KIOSK = {
+ "tr": dict(t="Kiosk ve Totem Kataloğu", d="Ödeme, banka, bilgi, endüstriyel ve paslanmaz kiosklar; totem ve LED ekran gövdeleri. Tasarım ilkeleri, malzeme ve üretim süreci."),
+ "en": dict(t="Kiosk & Totem Catalogue", d="Payment, bank, information, industrial and stainless kiosks; totem and LED screen enclosures, with design principles, materials and process."),
+ "de": dict(t="Katalog Kioske & Stelen", d="Bezahl-, Bank-, Info-, Industrie- und Edelstahlkioske; Stelen und LED-Gehäuse, mit Konstruktionsprinzipien, Material und Ablauf."),
+ "fr": dict(t="Catalogue bornes & totems", d="Bornes de paiement, bancaires, d’information, industrielles et inox ; totems et structures LED, avec principes, matériaux et méthode."),
+ "ar": dict(t="كتالوج الأكشاك والتوتم", d="أكشاك الدفع والبنوك والمعلومات والصناعة والفولاذ المقاوم للصدأ؛ هياكل التوتم وشاشات LED مع مبادئ التصميم والمواد وطريقة العمل."),
+ "nl": dict(t="Catalogus kiosken & totems", d="Betaal-, bank-, info-, industriële en RVS-kiosken; totems en LED-behuizingen, met ontwerpprincipes, materialen en werkwijze."),
+ "ka": dict(t="კიოსკებისა და ტოტემების კატალოგი", d="გადახდის, საბანკო, საინფორმაციო, სამრეწველო და უჟანგავი კიოსკები; ტოტემები და LED კორპუსები, დიზაინის პრინციპებით, მასალითა და პროცესით."),
+}
+
 # Ana sayfa katalog bandı
 HOME = {
  "tr": dict(b="Kataloğu incele", p="Tüm modellerimiz tek bir PDF’te.", x="Pres Kabinleri kataloğu"),

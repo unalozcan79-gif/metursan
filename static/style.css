@@ -394,6 +394,7 @@ footer .langs{display:flex;gap:6px;flex-wrap:wrap}
 .st-kat:hover .f2{transform:rotate(14deg) translate(20px,0)}
 @media (max-width:860px){.st-kat{grid-template-columns:1fr;min-height:0}.st-kat-tx{padding-bottom:8px}.st-kat-fan{min-height:300px;margin:0 0 -40px}.st-kat-fan img{width:44vw;max-width:240px}.st-kat-fan .f0{left:6%;top:10%}.st-kat-fan .f1{left:30%;top:4%}.st-kat-fan .f2{left:52%;top:2%}}
 .kat-x{grid-template-columns:minmax(0,320px) 1fr;align-items:start;margin-top:22px}
+.kat-x + .kat-x{margin-top:72px;padding-top:56px;border-top:1px solid rgba(0,0,0,.08)}
 .kat-x h3{font-size:clamp(26px,2.6vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
 .kat-x .kat-pages{margin-top:28px;gap:14px}
 @media (max-width:860px){.kat{grid-template-columns:1fr}.kat-cover{max-width:420px}.kat-pages{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
