@@ -6,7 +6,7 @@ python3 build.py --files  -> dist_preview/ (…/index.html linkleri, dosya öniz
 import json, os, re, hashlib, shutil, sys, html, importlib
 from urllib.parse import quote, unquote
 from datetime import date
-from data import SITE, CATEGORIES, P, SOCIAL, SOCIAL_OLD
+from data import SITE, CATEGORIES, P, SOCIAL, SOCIAL_OLD, ARTICLES
 OLD_H = {'tr': 'Diğer hesaplarımız', 'en': 'Our other accounts', 'de': 'Weitere Konten', 'fr': 'Nos autres comptes', 'ar': 'حساباتنا الأخرى', 'nl': 'Onze andere accounts', 'ka': 'ჩვენი სხვა ანგარიშები'}
 
 PRETTY = "--files" not in sys.argv
@@ -52,6 +52,21 @@ def ct(c, L):  # kategori metni
     return c["tr"] if L == "tr" else M[L].CATS[c["slug"]]
 def pt(p, L):  # ürün metni
     return p["tr"] if L == "tr" else M[L].PRODS[p["slug"]]
+ART_H = {"tr": "Teknik inceleme", "en": "In depth", "de": "Im Detail", "fr": "En détail", "ar": "نظرة تفصيلية", "nl": "In detail", "ka": "დეტალურად"}
+def article_html(p, L, name):
+    """Ürüne ait uzun makale (data.ARTICLES / lang ARTICLES); yoksa boş"""
+    secs = ARTICLES.get(p["slug"]) if L == "tr" else getattr(M[L], "ARTICLES", {}).get(p["slug"])
+    if not secs: return ""
+    imgs = p["imgs"]
+    out = []
+    for i, (h, t) in enumerate(secs):
+        fig = ""
+        if i % 2 == 1 and (i // 2 + 1) < len(imgs):
+            x = imgs[i // 2 + 1]
+            fig = f'<figure class="art-fig"><img src="{img(x, 900)}" alt="{e(name)} · {e(h)}" loading="lazy" width="900" height="672"></figure>'
+        out.append(f"<h3>{e(h)}</h3><p>{e(t)}</p>{fig}")
+    return f'<section class="st-sec pd-art"><div class="wrap"><h2 class="st-h2"><em>{e(ART_H.get(L, ART_H["en"]))}</em> {e(name)}</h2><div class="art">{"".join(out)}</div></div></section>'
+
 
 IMGMAP = json.load(open(os.path.join(BASE, "static", "img", "kaynak-eslesme.json"), encoding="utf-8")) if os.path.exists(os.path.join(BASE, "static", "img", "kaynak-eslesme.json")) else {}
 PHOTO = {"tr": "fotoğraf", "en": "photo", "de": "Foto", "fr": "photo", "ar": "صورة", "nl": "foto", "ka": "ფოტო"}
@@ -363,6 +378,7 @@ def page_prod(L, p):
 <div class="pd-more"><div class="pd-about"><h2 class="pd-h" style="margin-top:0">{e(T['about_h'])}</h2><p>{e(about)}</p><p>{e(F(T['about2'], **kw))}</p>{vid}</div>
 <aside class="pd-uses"><h3>{e(T['uses'])}</h3><ul>{ul}</ul><h3 style="margin-top:22px">{e(T['tech'])}</h3><ul>{tl}</ul></aside></div>
 </div>
+{article_html(p, L, name)}
 {review_section(L, p['slug'], name)}
 <section class="st-sec st-faq"><div class="wrap"><h2 class="st-h2"><em>{e(T['faq_t'])}</em> {e(name)}</h2>{faq_html(qa)}</div></section>
 {sec(T['same_cat'], row("".join(card(g, x) for x in rel[:12])), link=(g.h(c['slug']), T['see_all']))}

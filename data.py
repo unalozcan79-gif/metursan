@@ -293,6 +293,12 @@ P = [
  ["Araştırma laboratuvarları", "Test merkezleri", "Üniversiteler", "İlaç tesisleri"],
  "Laboratuvar kontrol konsolu, cihaz ve sistemlerin tek merkezden güvenle yönetilmesini sağlar. HMI arayüzü, PLC veya endüstriyel bilgisayar ve sensör bağlantıları için uygun bölmelerle tasarlanır.",
  ["2026/02/transparent-Photoroom-2-scaled.jpg","2026/02/transparent-Photoroom-3-scaled.jpg","2026/02/transparent-Photoroom-4-scaled.jpg","2026/02/transparent-Photoroom-5-scaled.jpg"], ""),
+("kopru-ustu-gemi-kontrol-sistemi", "gemi-ve-kontrol-konsollari", "Köprüüstü Gemi Kontrol Sistemi",
+ "Navigasyon, sevk ve iletişimi tek köprüüstünde toplayan modüler konsol sistemi.",
+ ["Modüler ana konsol, kanat konsolları ve tavan gösterge paneli", "Radar, ECDIS, otopilot ve dümen için hazır kesimler", "Kilitli servis kapakları ve havalandırma panjurları", "Tutunma barları ve deniz tipi toz boya"],
+ ["Ticari ve yük gemileri", "Feribot ve yolcu gemileri", "Römorkör, devriye ve hizmet tekneleri", "Yeni inşa ve tadilat projeleri"],
+ "Köprüüstü gemi kontrol sistemi; seyir, sevk-idare, haberleşme ve alarm donanımlarını ergonomik bir konsol bütünü içinde toplar. Ana konsol, kanat konsolları ve tavan gösterge paneli geminin köprüüstü planına göre ölçüye özel tasarlanır ve üretilir.",
+ [], ""),
 # --- KABINLER ---
 ("pres-kabini", "endustriyel-kabinler", "Pres Kabini",
  "Presleri koruyan ve gürültüyü azaltan metal kabin.",
@@ -497,3 +503,22 @@ SOCIAL_OLD = [
     ("LinkedIn", "https://www.linkedin.com/company/huzurpano"),
     ("X", "https://twitter.com/huzurpano1"),
 ]
+
+# Ürün makaleleri (ürün sayfasında "Teknik inceleme" bölümü) — slug: [(başlık, paragraf), ...]
+# Çeviri yoksa ilgili dilde bölüm gösterilmez; lang/<dil>.py içinde ARTICLES = {slug: [...]} ile eklenebilir.
+ARTICLES = {
+ "kopru-ustu-gemi-kontrol-sistemi": [
+  ("Köprüüstü: geminin karar merkezi",
+   "Bir geminin rotası, hızı, manevrası ve haberleşmesi köprüüstünden yönetilir. Vardiyadaki zabitin radar görüntüsünü izlerken dümene, makine telgrafına ve telsize aynı anda ulaşabilmesi gerekir. Köprüüstü gemi kontrol sistemi, bu donanımların tamamını doğru yükseklikte, doğru açıda ve doğru sırayla yerleştiren metal konsol bütünüdür. İyi tasarlanmış bir konsol, uzun vardiyalarda yorgunluğu azaltır ve kritik anlarda karar süresini kısaltır."),
+  ("Tek konsolda toplanan sistemler",
+   "Konsol yüzeyleri, projede kullanılacak cihazların ölçülerine göre CNC'de kesilir. Tipik bir yerleşimde radar ve ECDIS ekranları, otopilot ve dümen kumandası, makine telgrafı ve baş-kıç itici (thruster) joystick'leri, VHF/GMDSS haberleşme cihazları, alarm ve izleme panelleri ile kamera monitörleri yer alır. Pencere üstüne yerleştirilen tavan gösterge paneli; rüzgâr, derinlik, dümen açısı ve devir göstergelerini vardiyadakinin görüş hattında tutar."),
+  ("Ergonomi ve görüş hattı",
+   "Konsol yüksekliği, ekran eğimi ve kumanda mesafeleri hem oturarak hem ayakta çalışmaya uygun belirlenir. Konsolun üst seviyesi pencereden dışarıya bakışı kapatmayacak şekilde tutulur; köşeli U ve L formlu yerleşimler sayesinde ana konsol ile kanat konsolları arasında kesintisiz bir çalışma alanı oluşur. Tasarımda IMO'nun köprüüstü ergonomisine ilişkin rehberleri (MSC/Circ.982) ve SOLAS'ın görüş açısı kuralları dikkate alınır; nihai onay gemi sınıf kuruluşu ile birlikte yürütülür."),
+  ("Deniz ortamına dayanıklı metal gövde",
+   "Gövde; hafiflik ve korozyon dayanımı istenen projelerde alüminyumdan, iç mekân bölümlerde boyalı DKP sacdan, ıslak bölgelerde paslanmaz çelikten üretilir. Kaynaklı iskelet, titreşime karşı rijit bir yapı sağlar. Yüzeyler deniz ortamına uygun elektrostatik toz boya ile kaplanır; fotoğraflardaki lacivert üst yüzey ve açık renk gövde gibi renk kombinasyonları armatörün kurumsal kimliğine göre seçilebilir. Ön ve arka kilitli servis kapakları, havalandırma panjurları ve iç kablo kanalları bakım ekibinin işini kolaylaştırır; yüzeydeki tutunma barları dalgalı havada güvenli kullanım sağlar."),
+  ("Modüler yapı: tek operatörden tam köprüüstüne",
+   "Sistem; tek kişilik bir kumanda konsolundan, birden fazla iş istasyonu bulunan tam köprüüstü düzenine kadar ölçeklenebilir. Modüller ayrı ayrı üretilip gemide birleştirildiği için dar kapılardan geçiş ve tadilat projelerinde mevcut köprüüstüne uyum kolaylaşır. İleride eklenecek bir cihaz için yedek kesim ve kör kapaklar baştan planlanabilir."),
+  ("Çizimden montaja üretim süreci",
+   "Süreç, köprüüstünün yerinde ölçülmesi veya tersaneden gelen genel yerleşim planıyla başlar. Cihaz listesine göre 3B konsol tasarımı yapılır ve onaya sunulur. Onaylanan tasarım Sancaktepe'deki tesisimizde CNC lazer kesim, abkant büküm, kaynak ve toz boya ile üretilir; atölyede ön montaj ve ölçü kontrolü yapılır. Ekibimiz gerektiğinde tersanede veya gemide montaja destek verir. Elektronik cihazlar ve kablolama armatörün ya da entegratörün tedarikinde kalır; biz konsolu bu cihazlar için hazır teslim ederiz."),
+ ],
+}
