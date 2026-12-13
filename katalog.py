@@ -75,9 +75,9 @@ KIOSK = {
 }
 
 # Gemi ve kontrol konsolları kataloğu (üçüncü ek katalog)
-GEMI_PDF = {"tr": "Metursan-Gemi-Konsollari-Katalogu-2026-TR", "en": "Metursan-Marine-Consoles-Catalogue-2026-EN", "de": "Metursan-Schiffspulte-Katalog-2026-DE",
-            "fr": "Metursan-Catalogue-Pupitres-Marins-2026-FR", "nl": "Metursan-Scheepsconsoles-Catalogus-2026-NL", "ar": "Metursan-Marine-Consoles-Catalogue-2026-AR",
-            "ka": "Metursan-Marine-Consoles-Katalogi-2026-KA"}
+GEMI_PDF = {"tr": "Metursan-Gemi-Konsollari-Katalogu-2027-TR", "en": "Metursan-Marine-Consoles-Catalogue-2027-EN", "de": "Metursan-Schiffspulte-Katalog-2027-DE",
+            "fr": "Metursan-Catalogue-Pupitres-Marins-2027-FR", "nl": "Metursan-Scheepsconsoles-Catalogus-2027-NL", "ar": "Metursan-Marine-Consoles-Catalogue-2027-AR",
+            "ka": "Metursan-Marine-Consoles-Katalogi-2027-KA"}
 GEMI = {
  "tr": dict(t="Gemi ve Kontrol Konsolları Kataloğu", d="Köprüüstü, kaptan kumanda ve kontrol odası konsolları: 9 model, köprüüstü sistemleri, malzeme ve üretim süreci."),
  "en": dict(t="Marine & Control Consoles Catalogue", d="Bridge, captain's and control-room consoles: 9 models, bridge systems, materials and production process."),
