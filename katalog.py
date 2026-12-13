@@ -74,6 +74,20 @@ KIOSK = {
  "ka": dict(t="კიოსკებისა და ტოტემების კატალოგი", d="გადახდის, საბანკო, საინფორმაციო, სამრეწველო და უჟანგავი კიოსკები; ტოტემები და LED კორპუსები, დიზაინის პრინციპებით, მასალითა და პროცესით."),
 }
 
+# Gemi ve kontrol konsolları kataloğu (üçüncü ek katalog)
+GEMI_PDF = {"tr": "Metursan-Gemi-Konsollari-Katalogu-2026-TR", "en": "Metursan-Marine-Consoles-Catalogue-2026-EN", "de": "Metursan-Schiffspulte-Katalog-2026-DE",
+            "fr": "Metursan-Catalogue-Pupitres-Marins-2026-FR", "nl": "Metursan-Scheepsconsoles-Catalogus-2026-NL", "ar": "Metursan-Marine-Consoles-Catalogue-2026-AR",
+            "ka": "Metursan-Marine-Consoles-Katalogi-2026-KA"}
+GEMI = {
+ "tr": dict(t="Gemi ve Kontrol Konsolları Kataloğu", d="Köprüüstü, kaptan kumanda ve kontrol odası konsolları: 9 model, köprüüstü sistemleri, malzeme ve üretim süreci."),
+ "en": dict(t="Marine & Control Consoles Catalogue", d="Bridge, captain's and control-room consoles: 9 models, bridge systems, materials and production process."),
+ "de": dict(t="Katalog Schiffs- & Steuerpulte", d="Brücken-, Kapitäns- und Leitstandpulte: 9 Modelle, Brückensysteme, Material und Fertigungsablauf."),
+ "fr": dict(t="Catalogue pupitres marins & de commande", d="Pupitres de passerelle, de commandant et de salle de contrôle : 9 modèles, systèmes de passerelle, matériaux et fabrication."),
+ "ar": dict(t="كتالوج وحدات تحكم السفن", d="وحدات تحكم الجسر والقبطان وغرف التحكم: 9 طرازات، أنظمة الجسر، المواد وطريقة الإنتاج."),
+ "nl": dict(t="Catalogus scheeps- & bedieningsconsoles", d="Brug-, kapiteins- en controlekamerconsoles: 9 modellen, brugsystemen, materialen en productieproces."),
+ "ka": dict(t="გემის და მართვის კონსოლების კატალოგი", d="ხიდის, კაპიტნისა და სამართავი ოთახის კონსოლები: 9 მოდელი, ხიდის სისტემები, მასალა და წარმოების პროცესი."),
+}
+
 # Ana sayfa katalog bandı
 HOME = {
  "tr": dict(b="Kataloğu incele", p="Tüm modellerimiz tek bir PDF’te.", x="Pres Kabinleri kataloğu"),

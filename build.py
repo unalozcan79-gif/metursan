@@ -104,7 +104,7 @@ SOCIAL_SVG = {k: v.replace('<svg viewBox="0 0 24 24"', '<svg width="18" height="
 def wa(text): return f"https://wa.me/{SITE['whatsapp']}?text=" + quote(text)
 def tail(): return "" if PRETTY else "index.html"
 import hashlib, re
-from katalog import KAT, PDF as KPDF, EXTRA as KEXTRA, EXTRA_PDF as KEXTRA_PDF, HOME as KHOME, KIOSK as KKIOSK, KIOSK_PDF as KKIOSK_PDF
+from katalog import KAT, PDF as KPDF, EXTRA as KEXTRA, EXTRA_PDF as KEXTRA_PDF, HOME as KHOME, KIOSK as KKIOSK, KIOSK_PDF as KKIOSK_PDF, GEMI as KGEMI, GEMI_PDF as KGEMI_PDF
 from yorum import section as review_section, js_strings as review_js
 from wafb import markup as wafb_markup  # WhatsApp: masaüstü uygulama + mesai dışı notu
 def _v(f): return hashlib.md5(open(os.path.join(BASE, "static", f), "rb").read()).hexdigest()[:8]
@@ -335,6 +335,16 @@ def cat_video(g, slug):
     return f"""<section class="st-sec cat-video" id="surec"><div class="wrap"><h2 class="st-h2"><em>{e(kick)}.</em> {e(h)}</h2><p class="lead2">{e(d)}{nt}</p>
 <video class="cv" controls preload="none" playsinline poster="{g.A}static/video/metursan-cihaz-kutusu-sureci-poster.jpg" width="1920" height="1080"><source src="{g.A}static/video/{v}.mp4" type="video/mp4"></video></div></section>"""
 
+def cat_catalog(g, slug):
+    """Kategoriye ait ek katalog kartı (şimdilik gemi konsolları)"""
+    if slug != "gemi-ve-kontrol-konsollari": return ""
+    L, K, X, pdf = g.L, KAT[g.L], KGEMI[g.L], KGEMI_PDF[g.L]
+    pf = os.path.join(BASE, "static", "katalog", pdf + ".pdf")
+    if not os.path.exists(pf): return ""
+    url = f"{g.A}static/katalog/{pdf}.pdf?v=" + hashlib.md5(open(pf, "rb").read()).hexdigest()[:8]
+    return f"""<section class="st-sec"><div class="wrap"><div class="kc-grid" style="grid-template-columns:1fr"><article class="kc"><a class="kc-cover" href="{url}" target="_blank" rel="noopener"><img src="{g.A}static/katalog/gemi-{L}-0.webp" alt="{e(X['t'])}" width="720" height="1018" loading="lazy"></a>
+<div class="kc-tx"><p class="kc-meta">PDF</p><h3>{e(X['t'])}</h3><p class="kc-d">{e(X['d'])}</p><div class="kc-btns"><a class="btn btn-p" href="{url}" download>{e(K['dl'])} ↓</a><a class="btn btn-s" href="{url}" target="_blank" rel="noopener">{e(K['open'])}</a></div></div></article></div></div></section>"""
+
 def page_cat(L, c):
     g = Pg(L, c["slug"]); T = g.T
     name, short, intro, faq = ct(c, L)
@@ -344,6 +354,7 @@ def page_cat(L, c):
 {icons(g, c['slug'])}
 <section class="st-sec" id="modeller"><div class="wrap"><h2 class="st-h2"><em>{e(T['all_models'])}</em> {e(name)}</h2><p class="lead2">{e(intro)}</p><div class="st-grid">{grid}</div></div></section>
 {cat_video(g, c['slug'])}
+{cat_catalog(g, c['slug'])}
 <section class="st-sec st-faq"><div class="wrap"><h2 class="st-h2"><em>{e(T['faq_t'])}</em> {e(name)}</h2>{faq_html(faq)}</div></section>
 {why_row(g)}</div>"""
     extra = crumbs_ld([(T["home"], g.url()), (T["nav_products"], g.url("urunler")), (name, g.url(c["slug"]))]) + faq_ld(faq, L) + ld({
@@ -423,7 +434,8 @@ def extra_catalogs(g):
     """Ana kataloğun altında ek kataloglar: Pres Kabinleri ve Kiosk ve Totem"""
     L, K = g.L, KAT[g.L]
     specs = [(KEXTRA[L], KEXTRA_PDF[L], "pres", [(1, 4), (2, 6), (3, 10)], 900),
-             (KKIOSK[L], KKIOSK_PDF[L], "kiosk", [(1, 3), (2, 4), (3, 12)], 1018)]
+             (KKIOSK[L], KKIOSK_PDF[L], "kiosk", [(1, 3), (2, 4), (3, 12)], 1018),
+             (KGEMI[L], KGEMI_PDF[L], "gemi", [(1, 3), (2, 4), (3, 13)], 1018)]
     blocks = []
     for X, pdf, pre, pg, th in specs:
         pf = os.path.join(BASE, "static", "katalog", pdf + ".pdf")
