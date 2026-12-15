@@ -305,7 +305,7 @@ P = [
  ["Ses yalıtımlı paneller", "Sağlam iskelet yapısı", "Malzeme giriş-çıkış açıklıkları", "Gözetleme camları"],
  ["Pres hatları", "Metal şekillendirme tesisleri", "Otomotiv yan sanayi"],
  "Presleri dış etkenlerden koruyan ve çevredeki tehlikeleri önleyen metal kabinlerdir. Yalıtım malzemesi ses düzeyine göre seçilir ve kabin gürültüyü belirgin şekilde azaltır.",
- ["2020/10/Pres-kabini.jpg","2020/10/Pres-kabini-1.jpg","2020/10/hydraulic-eccentric-press-cabinets.jpg","2020/10/pres-kabini--300x300.jpg"], ""),
+ ["2020/10/Pres-kabini.jpg","2020/10/Pres-kabini-1.jpg","2020/10/hydraulic-eccentric-press-cabinets.jpg","2020/10/pres-kabini--300x300.jpg"], "MIY7zr4QGtk"),
 ("endustriyel-pres-kabinleri", "endustriyel-kabinler", "Endüstriyel Pres Kabini",
  "Ses yalıtımı ve kullanım kolaylığı sağlayan endüstriyel pres kabini.",
  ["Akustik yalıtım", "Kolay erişimli kapılar", "Modüler panel", "Aydınlatma ve havalandırma"],
@@ -507,6 +507,20 @@ SOCIAL_OLD = [
 # Ürün makaleleri (ürün sayfasında "Teknik inceleme" bölümü) — slug: [(başlık, paragraf), ...]
 # Çeviri yoksa ilgili dilde bölüm gösterilmez; lang/<dil>.py içinde ARTICLES = {slug: [...]} ile eklenebilir.
 ARTICLES = {
+ "pres-kabini": [
+  ("Neden pres kabini?",
+   "Pres hatları fabrikadaki en yüksek gürültü kaynaklarındandır; darbeli çalışma, kalıp sesi ve besleme ekipmanı bir araya geldiğinde ses düzeyi kolayca 85 dB(A)'nın üzerine çıkabilir. Pres kabini, presin çevresini akustik yalıtımlı metal panellerle kapatarak gürültüyü, yağ buharını ve dönen parçalardan kaynaklanan riskleri kaynağında sınırlar."),
+  ("İSG: gürültüde çalışma süresi",
+   "Çalışanların Gürültü ile İlgili Risklerden Korunmalarına Dair Yönetmelik'e göre günlük maruziyette (8 saat) en düşük eylem değeri 80 dB(A), en yüksek eylem değeri 85 dB(A), maruziyet sınır değeri ise 87 dB(A)'dır. Eşit enerji ilkesine göre ses düzeyi 3 dB arttığında güvenli maruziyet süresi yarıya iner: 85 dB(A)'da 8 saat olan süre 94 dB(A)'da 1 saate, 100 dB(A)'da yaklaşık 15 dakikaya düşer. Kabin, gürültüyü kişisel koruyucuya bırakmadan kaynağında azaltarak bu süreleri korur."),
+  ("Yağ buharı ve temiz ortam",
+   "Pres ve kalıp yağlaması sırasında oluşan yağ buharı ve sisi, kapalı kabin hacmi içinde kalır. Böylece çalışanların soluduğu havadaki yağ buharı azalır, zeminde kayganlık ve kirlenme önlenir, çevredeki makineler ve ürünler temiz kalır. Kabin tasarımı, ihtiyaç halinde havalandırma veya filtre bağlantısına göre planlanır."),
+  ("Ortam görüntüsü",
+   "Tek tip, boyalı ve düzgün panel yüzeyler pres hattına derli toplu bir görünüm kazandırır. Müşteri ziyaretlerinde ve denetimlerde fabrikanın profesyonel izlenimini güçlendirir; gürültü azaldığında hat çevresindeki iletişim de kolaylaşır."),
+  ("Verimi düşürmeyen tasarım",
+   "Kabin, presin çalışma akışına göre tasarlanır: besleme ve tahliye açıklıkları hattın konumuna göre bırakılır, gözetleme pencereleri sayesinde operatör kabini açmadan presi izler, menteşeli ve kilitli bakım kapakları ayar ve bakım için hızlı erişim sağlar. Daha sessiz bir ortam yorgunluğu ve hata riskini de azaltır."),
+  ("Ölçüye özel imalat",
+   "Her pres kabini, presin ölçülerine, ses düzeyine ve hat yerleşimine göre projelendirilir. Sac kesim, büküm, kaynak, boya ve montaj Metursan'ın Sancaktepe'deki tesisinde yapılır. Pres ölçülerinizi ve hat yerleşiminizi gönderin, kabininizi birlikte tasarlayalım."),
+ ],
  "kopru-ustu-gemi-kontrol-sistemi": [
   ("Köprüüstü: geminin karar merkezi",
    "Bir geminin rotası, hızı, manevrası ve haberleşmesi köprüüstünden yönetilir. Vardiyadaki zabitin radar görüntüsünü izlerken dümene, makine telgrafına ve telsize aynı anda ulaşabilmesi gerekir. Köprüüstü gemi kontrol sistemi, bu donanımların tamamını doğru yükseklikte, doğru açıda ve doğru sırayla yerleştiren metal konsol bütünüdür. İyi tasarlanmış bir konsol, uzun vardiyalarda yorgunluğu azaltır ve kritik anlarda karar süresini kısaltır."),
