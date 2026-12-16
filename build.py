@@ -260,6 +260,24 @@ def crumbs(g, items):
     return f'<div class="wrap crumbs"><ol>{li}</ol></div>'
 
 # ---------- sayfalar ----------
+
+# ZCN ERP mühendislik / simülasyon videosu (ana sayfa + hakkımızda); video Türkçe
+ERP_YT = "wvim-yBl8v0"
+ERP_VID_T = {
+ "tr": ("Üretmeden önce", "simüle ediyoruz.", "Kendi yazılımımız ZCN ERP ile lazer, büküm, kaynak, tesviye, montaj ve paketleme adımları üretimden önce tek tek simüle edilir; süre, maliyet ve fire baştan bilinir. Simülasyon süresi sahada ölçülen süreyle karşılaştırılır.", ""),
+ "en": ("We simulate", "before we produce.", "With our own ZCN ERP software, laser cutting, bending, welding, finishing, assembly and packing are simulated step by step before production, so time, cost and scrap are known in advance and compared with measured shop-floor times.", "Video in Turkish"),
+ "de": ("Wir simulieren,", "bevor wir fertigen.", "Mit unserer eigenen Software ZCN ERP werden Lasern, Kanten, Schweißen, Entgraten, Montage und Verpackung vor der Fertigung Schritt für Schritt simuliert – Zeit, Kosten und Verschnitt sind vorab bekannt und werden mit den gemessenen Zeiten verglichen.", "Video auf Türkisch"),
+ "fr": ("Nous simulons", "avant de produire.", "Avec notre propre logiciel ZCN ERP, découpe laser, pliage, soudage, ébavurage, assemblage et emballage sont simulés étape par étape avant la production : délais, coûts et chutes sont connus d’avance et comparés aux temps mesurés en atelier.", "Vidéo en turc"),
+ "ar": ("نُحاكي", "قبل أن نُنتج.", "باستخدام برنامجنا الخاص ZCN ERP تتم محاكاة القص بالليزر والثني واللحام والتشطيب والتجميع والتغليف خطوة بخطوة قبل الإنتاج، فتُعرف المدة والتكلفة والهدر مسبقًا وتُقارن بالأزمنة المقاسة في الورشة.", "الفيديو باللغة التركية"),
+ "nl": ("Wij simuleren", "voordat we produceren.", "Met onze eigen software ZCN ERP worden lasersnijden, zetten, lassen, ontbramen, assemblage en verpakking stap voor stap gesimuleerd vóór de productie; tijd, kosten en afval zijn vooraf bekend en worden vergeleken met gemeten tijden.", "Video in het Turks"),
+ "ka": ("ვახდენთ სიმულაციას", "წარმოებამდე.", "ჩვენი საკუთარი პროგრამით ZCN ERP ლაზერული ჭრა, მოღუნვა, შედუღება, დამუშავება, აწყობა და შეფუთვა წარმოებამდე ეტაპობრივად სიმულირდება — დრო, ღირებულება და ნარჩენი წინასწარ ცნობილია.", "ვიდეო თურქულ ენაზეა"),
+}
+def erp_video(g):
+    h1, h2, p, note = ERP_VID_T.get(g.L, ERP_VID_T["en"])
+    nt = f' <small style="opacity:.7">({e(note)})</small>' if note else ""
+    return f"""<section class="st-sec" id="zcn-erp"><div class="wrap"><h2 class="st-h2"><em>ZCN ERP · {e(h1)}</em> {e(h2)}</h2><p class="lead2" style="max-width:860px">{e(p)}{nt}</p>
+<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/{ERP_YT}" title="ZCN ERP · Metursan" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div></section>"""
+
 def page_home(L):
     g = Pg(L, ""); T = g.T
     cats = "".join(f'<a class="st-card" href="{g.h(c["slug"])}"><div class="tx"><span class="eb n">{len(c["items"])} {e(T["model"])}</span><h3>{e(ct(c, L)[0])}</h3><p>{e(ct(c, L)[1])}</p></div><img src="{img(c["cover"], 800)}" alt="{e(ct(c, L)[0])}" loading="lazy" width="800" height="600"></a>' for c in CATEGORIES)
@@ -287,6 +305,7 @@ def page_home(L):
 {sec(T['s_cats'], row(cats))}
 {sec(T['s_new'], row(newest), "st-acc")}
 {katband}
+{erp_video(g)}
 {catrow("kiosk-ve-totem", T['s_kiosk'])}
 {catrow("gemi-ve-kontrol-konsollari", T['s_ship'])}
 {catrow("endustriyel-kabinler", T['s_cab'])}
@@ -416,7 +435,7 @@ def pages_static(L):
 <section class="st-sec"><div class="wrap"><div class="st-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">{items}</div><p class="lead2" style="margin-top:32px">{e(T['srv_p'])}</p></div></section>{steps_row(g)}{why_row(g)}"""
     def about(g):
         ps = "".join(f"<p>{x}</p>" for x in m.ABOUT)
-        return f'<div class="wrap st-top st-top-s"><h1 class="st-h1 ink">{e(T["about_t"])}</h1></div><section class="st-sec" style="padding-top:0"><div class="wrap prose">{ps}</div></section>{why_row(g)}{steps_row(g)}'
+        return f'<div class="wrap st-top st-top-s"><h1 class="st-h1 ink">{e(T["about_t"])}</h1></div><section class="st-sec" style="padding-top:0"><div class="wrap prose">{ps}</div></section>{erp_video(g)}{why_row(g)}{steps_row(g)}'
     def contact(g):
         q = quote(f"{SITE['street']} {SITE['postal']} {SITE['city']}")
         return f"""<div class="wrap st-top st-top-s"><h1 class="st-h1 ink">{e(T['contact_t'])}</h1><div class="st-intro"><p>{e(T['cta_h'])}</p><a href="{wa(T['wa_quote'])}" target="_blank" rel="noopener">{e(T['cta_wa'])} ↗</a></div></div>
