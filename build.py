@@ -136,7 +136,7 @@ def org_ld(L):
     return {"@context": "https://schema.org", "@type": ["Organization", "LocalBusiness"], "@id": D + "/#org", "name": SITE["brand"], "legalName": SITE["legal"],
             "url": D + "/", "logo": D + "/static/logo/metursan-logo-512.png", "foundingDate": SITE["founded"], "email": SITE["email"], "telephone": SITE["phone1"],
             "address": {"@type": "PostalAddress", "streetAddress": SITE["street"], "postalCode": SITE["postal"], "addressLocality": "Sancaktepe", "addressRegion": "İstanbul", "addressCountry": "TR"},
-            "hasMap": "https://www.google.com/maps/search/?api=1&query=" + quote("Huzur Pano, " + SITE["street"] + " " + SITE["postal"] + " " + SITE["city"]),
+            "hasMap": "https://www.google.com/maps/search/?api=1&query=" + quote("Huzur Pano, İmam Hatip Cd. No:22, Sancaktepe, İstanbul"),
             "contactPoint": [{"@type": "ContactPoint", "telephone": SITE["phone1"], "contactType": "sales", "availableLanguage": ["tr", "en", "de", "fr", "nl", "ar", "ka"]}],
             "areaServed": ["TR", "EU", "MENA"], "sameAs": ["https://www.huzurpano.com/"] + [u for _, _, u, _ in SOCIAL] + [u for _, u in SOCIAL_OLD]}
 
@@ -438,7 +438,7 @@ def pages_static(L):
         ps = "".join(f"<p>{x}</p>" for x in m.ABOUT)
         return f'<div class="wrap st-top st-top-s"><h1 class="st-h1 ink">{e(T["about_t"])}</h1></div><section class="st-sec" style="padding-top:0"><div class="wrap prose">{ps}</div></section>{erp_video(g)}{why_row(g)}{steps_row(g)}'
     def contact(g):
-        q = quote(f"Huzur Pano, {SITE['street']} {SITE['postal']} {SITE['city']}")
+        q = quote("Huzur Pano, İmam Hatip Cd. No:22, Sancaktepe, İstanbul")
         return f"""<div class="wrap st-top st-top-s"><h1 class="st-h1 ink">{e(T['contact_t'])}</h1><div class="st-intro"><p>{e(T['cta_h'])}</p><a href="{wa(T['wa_quote'])}" target="_blank" rel="noopener">{e(T['cta_wa'])} ↗</a></div></div>
 <section class="st-sec" style="padding-top:0"><div class="wrap"><div class="cgrid">
 <div class="cbox"><h2>{e(T['c_phone'])}</h2><a href="tel:{SITE['tel']}" dir="ltr">{SITE['phone1']}</a><a href="tel:{SITE['tel_m2']}" dir="ltr">{SITE['mobile2']}</a><a href="tel:{SITE['tel2']}" dir="ltr">{SITE['phone2']}</a><a href="tel:{SITE['tel3']}" dir="ltr">{SITE['phone3']}</a></div>
